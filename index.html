@@ -390,6 +390,8 @@ table.fin{width:100%;border-collapse:collapse;font-size:14px}table.fin th{text-a
 .gz .img.gzb{padding:4px;display:flex;align-items:center;justify-content:center}.gz .img.gzb svg{width:100%;height:100%}
 
 .brand{display:flex;align-items:center;gap:10px}.brand .lgo{width:54px;height:54px;flex:none;margin:-6px 0}@media (max-width:760px){.brand .lgo{width:34px;height:34px}}
+
+.gz .gzyr{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}.gz .gzyr p{margin:2px 0 4px}.gz .gzav{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #000;background:#FCEEBE;display:flex;align-items:center;justify-content:center;font-size:24px}.gz .gzwho{font-size:14px}
 </style>
 </head>
 <body>
@@ -1232,12 +1234,26 @@ function gzEnCok(A){const top=A.filter(x=>x.k>0).slice(0,5),pf={};A.forEach(x=>{
 function gzAnaliz(A){const c=A.filter(x=>x.k>0).slice(0,3);if(!c.length)return"";const x=c[Math.floor(MAG.day/10)%c.length],it=x.it,C=SIRD(x.c),fm=(it.fams||[[it.fam,100]]).slice(0,3).map(([f,v])=>`${f} %${v}`).join(", "),sy=it.sy!=null?syBand(it.sy):null,mj=it.fiyat&&it.unit?Math.round((1-it.unit/it.fiyat)*100):null;
  const yor=[it.kal>=70?"tende sabahtan akşama kalıyor":it.kal<40?"tende çabuk sönüyor":"kalıcılığı ortalama",it.yay>=70?"girdiği odayı dolduruyor":it.yay<40?"yakın tende kalan, sessiz bir koku":"yayılımı dengeli",(it.gp||0)>=65?"formül ustalıklı kurulmuş":(it.gp||0)<45?"formülde acemilik seziliyor":"formül sağlam ama sıradan"];
  return `<div class="p a s3 m1"><h4>Koku Uzmanları İnceledi</h4><div class="x"><div class="gfr" style="width:30%">${gzBotOf(it,x.c)}</div><p>Koku uzmanlarımız bu hafta <b>${esc(it.name)}</b> parfümünü inceledi (${esc(it.by==="ev"?C.n:pfNm(it.by))}, ${esc(C.n)} rafında). Aileleri: ${esc(fm)}. ${it.conc||""} yoğunlukta; kalıcılık ${it.kal}, yayılım ${it.yay}${sy?`, siyaj ${sy.toLowerCase()}`:""}${it.gp!=null?`, genel puan ${it.gp}`:""}.</p><p>Yorumları: ${yor.join("; ")}.${mj!=null?` Şişesi ${tl(it.fiyat)}, maliyetin üstünde %${mj} kâr bırakıyor.`:""} Son 30 günde ${x.k.toLocaleString("tr-TR")} şişe sattı.</p></div></div>`}
+const GZ_AD={tr:"Ayşe,Mehmet,Zeynep,Can,Elif,Burak",az:"Leyla,Rauf,Nigar,Elvin",fr:"Camille,Louis,Chloé,Hugo",gb:"Olivia,Jack,Emily,Harry",us:"Emma,Liam,Ava,Noah",ca:"Sophie,Ethan,Maya,Owen",au:"Isla,Lachlan,Ruby,Cooper",nz:"Aria,Nikau,Grace,Tama",es:"Lucía,Pablo,Carmen,Javier",mx:"Valeria,Diego,Ximena,Mateo",ar:"Martina,Santiago,Sofía,Thiago",co:"Mariana,Andrés,Daniela,Felipe",pe:"Camila,Luis,Rosa,Jorge",cl:"Josefa,Benjamín,Isidora,Tomás",ec:"Paula,Esteban,Gabriela,Iván",br:"Ana,João,Beatriz,Lucas",pt:"Inês,Tiago,Mariana,Rui",it:"Giulia,Marco,Chiara,Luca",de:"Mia,Leon,Hannah,Felix",ch:"Lea,Noah,Lina,Luca",gr:"Eleni,Nikos,Maria,Yorgos",ae:"Fatima,Omar,Mariam,Khalid",qa:"Noora,Hamad,Aisha,Jassim",sa:"Nouf,Faisal,Reem,Abdullah",jo:"Lina,Yazan,Rania,Ahmad",eg:"Nour,Youssef,Salma,Karim",ma:"Yasmine,Amine,Salma,Mehdi",ir:"Shirin,Arash,Parisa,Dariush",in:"Priya,Arjun,Ananya,Rohan",jp:"Yui,Haruto,Sakura,Ren",kr:"Ji-woo,Min-jun,Seo-yeon,Do-yun",cn:"Li Na,Wei,Mei,Jun",hk:"Ka-yan,Ho-yin,Wing,Chun",sg:"Hui Min,Darren,Priya,Wei Jie",th:"Ploy,Niran,Mali,Arthit",ng:"Chioma,Emeka,Amara,Tunde",za:"Thandi,Sipho,Lerato,Pieter",pl:"Zofia,Jakub,Lena,Kacper",cz:"Tereza,Jakub,Eliška,Matěj",ru:"Anna,Dmitri,Olga,Ivan",bg:"Maria,Georgi,Elena,Ivan",se:"Elsa,Oskar,Alva,Lucas",fi:"Aino,Eino,Helmi,Leo",no:"Nora,Jakob,Emma,Filip"};
+const gzAd=(u,k)=>{const a=(GZ_AD[u]||"Alex,Sam,Robin,Kim").split(",");return a[k%a.length]};
+const gzAva=M=>`<span class="gzav">${M?M.ic:"🙂"}</span>`;
 function gzYorum(A){const c=A.filter(x=>x.k>0),pick=c.filter(x=>x.it.by==="me").slice(0,2).concat(c.filter(x=>x.it.by!=="me")).slice(0,3);if(!pick.length)return"";
  const rows=pick.map((x,i)=>{const it=x.it,C=SIRD(x.c),st=EV().cos[x.c],ul=C.ulke.concat(st.ul4?[st.ul4]:[]),U=ULD(ul[(MAG.day+i)%ul.length]),mt=MTD(C.mt[(MAG.day+i)%C.mt.length]),sev=U.fam.includes(it.fam);
   let y=Math.round(it.sc/2)+(sev?1:0)-(it.kal<40?1:0);y=Math.max(1,Math.min(5,y));
   const t=y>=4?[sev?`Tam bizim sevdiğimiz ${it.fam.toLowerCase()} koku.`:"Beklediğimden çok daha güzel çıktı.",it.kal>=60?"Sabah sıktım, akşam hâlâ duyuluyor.":"Şişesi de çok zarif."]:y>=3?["Güzel ama fiyatına göre sıradan.",it.yay<45?"Biraz daha yayılsa iyi olurdu.":"Arkadaşlarım sordu, hoşlarına gitti."]:["Bana göre değil.",it.kal<45?"Öğlene kadar uçup gidiyor.":sev?"Ailesi güzel ama ağır geldi.":`Biz burada ${U.fam[0].toLowerCase()} kokuları severiz.`];
-  return `<p><span class="yz">${"★".repeat(y)}${"☆".repeat(5-y)}</span> <b>${esc(it.name)}</b> · ${U.fl} ${esc(U.n)}, ${esc(mt?mt.n.toLowerCase():"müşteri")}: <i>“${t.join(" ")}”</i></p>`}).join("");
- return `<div class="p o s3 m1"><h4>Müşteri Yorumları</h4><div class="x"><div class="gfl" style="width:26%">${gzBotOf(pick[0].it,pick[0].c)}</div>${rows}</div></div>`}
+  return `<div class="gzyr">${gzAva(mt)}<div><div class="gzwho"><b>${esc(gzAd(U.id,MAG.day+i*3))}</b> · ${esc(mt?mt.n:"Müşteri")} · ${U.fl} ${esc(U.n)}</div><span class="yz">${"★".repeat(y)}${"☆".repeat(5-y)}</span> <b>${esc(it.name)}</b><p><i>“${t.join(" ")}”</i></p></div></div>`}).join("");
+ return `<div class="p o s3 m1"><h4>Müşteri Yorumları</h4><div class="x">${rows}</div></div>`}
+
+// p134 (CEKO 2026-12-02): dünya trendleri köşesi: gözde aile ve sıradaki, en çok satan aile, en çok alan müşteri, yükselen ülke
+function gzTrend(A){const fs=Object.keys(FAM),q=Math.floor(MAG.day/15),now=trendFam(),nx=fs[((q+1)*7+3)%fs.length],kal=15-MAG.day%15;
+ const fam={},mt={},ul={};let tot=0;A.forEach(x=>{const it=x.it;fam[it.fam]=(fam[it.fam]||0)+x.k;tot+=x.k;const C=SIRD(x.c),st=EV().cos[x.c],us=C.ulke.concat(st.ul4?[st.ul4]:[]),zs=us.reduce((a,v)=>a+ULD(v).sz,0)||1;C.mt.forEach(k=>mt[k]=(mt[k]||0)+x.k/C.mt.length);us.forEach(v=>ul[v]=(ul[v]||0)+x.k*ULD(v).sz/zs)});
+ const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0],f=top(fam),m=top(mt),u=top(ul),M=m?MTD(m[0]):null,U=u?ULD(u[0]):null;
+ const tip=["Moda haftasında tasarımcılar","Sosyal medyada genç koku yorumcuları","Büyük mağaza zincirlerinin alıcıları","Havaalanı mağazalarının vitrinleri"][Math.floor(MAG.day/7)%4];
+ return `<div class="p k s3 m1"><h4>Dünya Trendleri</h4><div class="x"><div class="gzyr">${M?gzAva(M):'<span class="gzav">🌍</span>'}<div>
+ <p><b>Gözde aile: ${esc(now)}.</b> ${tip} bu aileden söz ediyor. Kulislere göre <b>${kal} gün sonra</b> yerini <b>${esc(nx)}</b> ailesine bırakacak.</p>
+ ${f&&tot?`<p>Son 30 günde en çok satan aile <b>${esc(f[0])}</b>: satılan şişelerin %${Math.round(f[1]/tot*100)}'i.</p>`:""}
+ ${M?`<p>Parfümleri en çok <b>${M.ic} ${esc(M.n.toLocaleLowerCase("tr"))}</b> alıyor; sevdikleri aileler ${M.fam.length?esc(M.fam.join(", ").toLocaleLowerCase("tr")):"her aile"}.</p>`:""}
+ ${U?`<p>En çok parfüm satılan ülke ${U.fl} <b>${esc(U.n)}</b>; orada ${esc(U.fam.join(" ve ").toLocaleLowerCase("tr"))} kokular seviliyor.</p>`:""}</div></div></div></div>`}
 function gazeteHtml(){const E=EV(),N=(RK.news||[]),sea=SEAS[Math.floor(MAG.day/30)%4],tf=trendFam();
  const imp=N.find(x=>/Ayın yarışmaları|anlaştın|büyüdü|tanındın|ile anlaştı/.test(x.t))||N[0],[mh,mb]=imp?gzSplit(imp.t):["Koku Dünyasında Sessiz Bir Sabah",""];
  const ks=Object.keys(NB).filter(k=>!NB[k].mol&&MAG.mkt&&MAG.mkt[k]),mv=ks.map(k=>({k,m:mktOf(k).m})).sort((a,b)=>b.m-a.m),pr=k=>tl(Math.round(mktPrice(k)/100)),row=x=>`<tr><td>${esc(NB[x.k].tr)}</td><td class="n">${pr(x.k)}</td><td class="n">${x.m>=1?"▲":"▼"}%${Math.round(Math.abs(x.m-1)*100)}</td></tr>`;
@@ -1253,7 +1269,7 @@ function gazeteHtml(){const E=EV(),N=(RK.news||[]),sea=SEAS[Math.floor(MAG.day/3
  <div class="p a s2"><h4>Dünya Şöhreti</h4><div class="x"><div class="gfl" style="width:34%">${gzPic(PRT(pr2[0].id))}</div></div><table><thead><tr><th>Parfümatör</th><th class="n">ülke</th><th class="n">anlaşma</th></tr></thead><tbody>${pr2.map(x=>`<tr${x.id==="me"?' style="font-weight:700"':""}><td>${esc(x.n)}</td><td class="n">${x.w}</td><td class="n">${x.d}</td></tr>`).join("")}</tbody></table></div>`;
  h+=gzEnCok(A)+(gzAnaliz(A)||`<div class="p a s3 m1"><h4>Koku Uzmanları İnceledi</h4><div class="x"><p><i>Rafta incelenecek parfüm yok.</i></p></div></div>`);
  // kutular satırları boşluksuz doldursun: her satır 6 sütun
- const it=[],yz=gzYorum(A);if(yz)it.push(sp=>yz.replace(" s3 "," s"+sp+" "));news.forEach((x,k)=>{it.push(sp=>gzPanel(x,k,sp));if(k===2)it.push(sp=>il(0,sp));if(k===6)it.push(sp=>il(2,sp))});
+ const it=[],yz=gzYorum(A),trd=gzTrend(A);if(yz)it.push(sp=>yz.replace(" s3 "," s"+sp+" "));it.push(sp=>trd.replace(" s3 "," s"+sp+" "));news.forEach((x,k)=>{it.push(sp=>gzPanel(x,k,sp));if(k===2)it.push(sp=>il(0,sp));if(k===6)it.push(sp=>il(2,sp))});
  if(!news.length)it.push(sp=>`<div class="p s${sp}"><div class="x"><p>Henüz haber yok. Atölyeler çalışıyor, şirketler yeni formüller bekliyor.</p></div></div>`,sp=>il(0,sp));
  const ROWS=[[3,3],[2,2,2],[4,2],[2,2,2],[2,4]];let i=0,r=0;
  while(i<it.length){let row=ROWS[r++%ROWS.length];const left=it.length-i;if(left<row.length)row=left===1?[6]:[3,3];row.forEach(sp=>{h+=it[i++](sp)})}
