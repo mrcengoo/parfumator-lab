@@ -1957,13 +1957,23 @@ function dsxGen(n,p,adj0){const R=dsxRnd("dsx|"+n+"|"+p+"|"+(MAG.co||"")),pk=a=>
  o.n="✨ "+adj+" "+DSX_KELIME[p](o);const used=new Set(DS_PARTS.flatMap(P=>P.o.map(x=>x.n)).concat((MAG.dsx||[]).map(x=>x.n)));for(let i=2;used.has(o.n)&&i<9;i++)o.n="✨ "+adj+" "+DSX_KELIME[p](o)+" "+["","","II","III","IV","V","VI","VII","VIII"][i];return o}
 const DSX_MAX=3; // CEKO: abartmayalım, her parça türünden en çok 3 yeni parça
 const DSX_BASE={f:"f_yuv",c:"c_sef",k:"k_gum",e:"e_min",t:"t_duz"},DSX_PN={f:"şişe formu",c:"cam rengi",k:"kapak",t:"cam deseni",e:"etiket"};
-function dsxShow(x,ht){const os=x.dsxos||(x.dsxo?[x.dsxo]:[]);os.forEach(dsxTemp);if(!os.length&&!DS_O[x.dsx])return"";
+function dsxShow(x,ht){const os=x.dsxos||(x.dsxo?[x.dsxo]:[]);os.forEach(dsxTemp);if(!os.length&&!x.dsxd&&!DS_O[x.dsx])return"";
  let d=x.dsxd?Object.assign({},x.dsxd):Object.assign({},DSX_BASE);os.forEach(o=>d[o.p]=o.id);if(!x.dsxd&&!os.some(o=>o.p==="c"))d.c=["c_mavi","c_gul","c_zum","c_keh"][dsHash(os[0].id)%4];
  return `<div class="img gzb">${dsSvg(d,x.dsxnm||"YENİ","",ht||150,"dx"+dsHash(JSON.stringify(d))+(x.v||""))}</div>`}
 // arşivden bir şişe: kayıtlı tasarımlarım, sonra formüllerimin şişeleri, yoksa hazır bir şişe
 function dsxArsiv(seed){const L=(ARSIV||[]).filter(r=>r.ds).map(r=>({ds:r.ds,n:r.name||r.n})).concat((MAG.fl||[]).filter(d=>d.ds).map(d=>({ds:d.ds,n:d.name})));
  if(L.length){const r=L[dsHash(seed)%L.length];return {ds:Object.assign({},r.ds),n:r.n&&!/Adsız/.test(r.n)?r.n:"Arşiv şişesi"}}return {ds:dsAuto(seed,"Çiçeksi",3,"kalite"),n:"Arşiv şişesi"}}
 // p136/p137 (CEKO): üç çeşit haber: tek parça · komple yeni şişe (parçalar ayrı ayrı değerlendirilir) · arşivdeki şişeye yeni kapak ya da etiket. Önce tanıtım, 8–14 gün sonra karar: beğenilen parça listeye girer
+// p139 (CEKO): yeni parçalar bitince arşivden bir şişe gazeteye çıkar, müşteriler o şişe hakkında konuşur
+function dsxVitrin(){const n=MAG.dsxC=(MAG.dsxC||0)+1,A=dsxArsiv("vt"+n+"|"+MAG.day),R=dsxRnd("vt"+n),pk=a=>a[R(a.length)];let d=A.ds,nm=A.n==="Arşiv şişesi"?null:A.n;
+ if(!nm||R(3)===0){const yeni=MAG.dsx.filter(o=>o.p!=="c");if(yeni.length){const o=pk(yeni);d=Object.assign({},d,{[o.p]:o.id});nm=nm||(o.p==="e"?o.n.replace("✨ ","").replace(" etiketi"," etiketli"):o.n.replace("✨ ","")+({k:" kapaklı",t:" desenli",f:""})[o.p])+" şişe"}}
+ const parts=DS_PARTS.map(P=>DS_O[d[P.k]]).filter(Boolean),lux=parts.reduce((a,o)=>a+o.c,0)/Math.max(1,parts.length),ad=nm||"Arşivdeki bir şişe";
+ const S=SIR[R(SIR.length)][0],C=SIRD(S),us=C.ulke,yorum=[],kul=new Set();
+ for(let i=0;i<2;i++){const u=ULD(us[(n+i)%us.length]),M=MTD(C.mt[(n+i)%C.mt.length]),iyi=R(10)<(lux>1.2?6:7);
+  const t=iyi?pk(lux>1.2?["Rafta görünce elim kendiliğinden uzandı.","Lüks bir hediye gibi duruyor.","Kapağı tek başına bir mücevher."]:["Sade ama çok şık.","Çantama tam sığıyor, her gün yanımda.","Etiketi o kadar tatlı ki atmaya kıyamıyorum."]):pk(lux>1.2?["Güzel ama fazla gösterişli.","Bu kadar süse gerek yoktu.","Şişeye para veriyoruz sanki."]:["Biraz sıradan duruyor.","Rafta gözden kaçıyor.","Kapağı daha özenli olabilirdi."]);
+  if(kul.has(t)){i--;if(kul.size>5)break;kul.add(t+i);continue}kul.add(t);
+  yorum.push(`${gzAd(u.id,n*3+i)} (${M?M.n.toLocaleLowerCase("tr"):"müşteri"}, ${u.n}): “${t}”`)}
+ gzAdd({tp:"dsx",dsx:"vt"+n,dsxos:MAG.dsx.filter(o=>Object.values(d).includes(o.id)),dsxd:d,dsxnm:nm,v:"v",h:`Haftanın şişesi: ${ad}`,b:`${C.n} mağazalarında müşterilere arşivden ${/şişe$/.test(ad)?ad+"yi":ad+" şişesini"} sorduk. ${yorum.join(" ")} Gazetemizin anketi sürüyor`})}
 function dsxTick(){if(!MAG.evd)return;MAG.dsx=MAG.dsx||[];
  const Q=MAG.dsxP;if(Q&&MAG.day>=Q.end){MAG.dsxP=null;
   const os=Q.os||[Q.o],oks=Q.oks||[Q.ok],sir=SIRD(SIR[dsHash(os[0].id)%SIR.length][0]).n,yes=os.filter((o,i)=>oks[i]),no=os.filter((o,i)=>!oks[i]),nm=o=>o.n.replace("✨ ","");
@@ -1974,7 +1984,7 @@ function dsxTick(){if(!MAG.evd)return;MAG.dsx=MAG.dsx||[];
   else gzAdd(Object.assign(pic,{h:yes.length===os.length?`${Q.nm} şişesi tam not aldı`:yes.length?`${Q.nm} şişesine karışık tepki`:`${Q.nm} şişesi rağbet görmedi`,
    b:`${yes.length?`Beğenilip şişe tasarımına girenler: ${yes.map(o=>`${nm(o)} (${DSX_PN[o.p]})`).join(", ")}. `:""}${no.length?`Rağbet görmeyenler: ${no.map(o=>`${nm(o)} (${DSX_PN[o.p]})`).join(", ")}. `:""}${yes.length?`İlk siparişi ${sir} verdi`:`${sir} “müşterimize göre değil” dedi`}`}));return}
  if(Q)return;if(MAG.dsxN==null){MAG.dsxN=MAG.day+20+rnd(20);return}if(MAG.day<MAG.dsxN)return;
- const bos=p=>MAG.dsx.filter(o=>o.p===p).length<DSX_MAX,free=["f","c","k","t","e"].filter(bos);if(!free.length)return;
+ const bos=p=>MAG.dsx.filter(o=>o.p===p).length<DSX_MAX,free=["f","c","k","t","e"].filter(bos);if(!free.length){dsxVitrin();MAG.dsxN=MAG.day+30+rnd(21);return}
  MAG.dsxC=(MAG.dsxC||MAG.dsx.length);let n=MAG.dsxC++,kind=["tek","set","arsiv"][n%3];MAG.dsxN=MAG.day+40+rnd(31);
  if(kind==="set"&&!["f","t","k","e"].every(bos))kind="tek";if(kind==="arsiv"&&!bos(n%2?"k":"e"))kind="tek";
  let os,d=null,nm=null,h,b;
