@@ -1955,6 +1955,7 @@ function dsxGen(n,p,adj0){const R=dsxRnd("dsx|"+n+"|"+p+"|"+(MAG.co||"")),pk=a=>
  if(p==="t")Object.assign(o,{tex:pk(["nokta","capraz","dalga","yildiz","pul"]),sp:12+R(10),r:1+R(3),col:`rgba(255,255,255,.${4+R(4)})`});
  if(p==="e"){const h=R(360),dark=R(4)===0,bg=dark?dsxHsl(h,30+R(40),22):dsxHsl(h,20+R(50),88);Object.assign(o,{sh:pk(["kose","serit","kemer","bilet","kalkan","elips"]),bg,ln:dark?dsxHsl((h+40)%360,60,70):dsxHsl(h,45,30),sw:.6+R(10)/10,dbl:R(2),orn:R(2),tx:dark?"#f6ecd2":dsxHsl(h,50,20),font:pk(["'Cinzel',Georgia,serif","'IM Fell English',Georgia,serif","'Old Standard TT',Georgia,serif","'Caveat',cursive","'Special Elite',monospace","Georgia,serif"])})}
  o.n="✨ "+adj+" "+DSX_KELIME[p](o);const used=new Set(DS_PARTS.flatMap(P=>P.o.map(x=>x.n)).concat((MAG.dsx||[]).map(x=>x.n)));for(let i=2;used.has(o.n)&&i<9;i++)o.n="✨ "+adj+" "+DSX_KELIME[p](o)+" "+["","","II","III","IV","V","VI","VII","VIII"][i];return o}
+const DSX_MAX=3; // CEKO: abartmayalım, her parça türünden en çok 3 yeni parça
 const DSX_BASE={f:"f_yuv",c:"c_sef",k:"k_gum",e:"e_min",t:"t_duz"},DSX_PN={f:"şişe formu",c:"cam rengi",k:"kapak",t:"cam deseni",e:"etiket"};
 function dsxShow(x,ht){const os=x.dsxos||(x.dsxo?[x.dsxo]:[]);os.forEach(dsxTemp);if(!os.length&&!DS_O[x.dsx])return"";
  let d=x.dsxd?Object.assign({},x.dsxd):Object.assign({},DSX_BASE);os.forEach(o=>d[o.p]=o.id);if(!x.dsxd&&!os.some(o=>o.p==="c"))d.c=["c_mavi","c_gul","c_zum","c_keh"][dsHash(os[0].id)%4];
@@ -1973,13 +1974,15 @@ function dsxTick(){if(!MAG.evd)return;MAG.dsx=MAG.dsx||[];
   else gzAdd(Object.assign(pic,{h:yes.length===os.length?`${Q.nm} şişesi tam not aldı`:yes.length?`${Q.nm} şişesine karışık tepki`:`${Q.nm} şişesi rağbet görmedi`,
    b:`${yes.length?`Beğenilip şişe tasarımına girenler: ${yes.map(o=>`${nm(o)} (${DSX_PN[o.p]})`).join(", ")}. `:""}${no.length?`Rağbet görmeyenler: ${no.map(o=>`${nm(o)} (${DSX_PN[o.p]})`).join(", ")}. `:""}${yes.length?`İlk siparişi ${sir} verdi`:`${sir} “müşterimize göre değil” dedi`}`}));return}
  if(Q)return;if(MAG.dsxN==null){MAG.dsxN=MAG.day+20+rnd(20);return}if(MAG.day<MAG.dsxN)return;
- MAG.dsxC=(MAG.dsxC||MAG.dsx.length);const n=MAG.dsxC++,kind=["tek","set","arsiv"][n%3];MAG.dsxN=MAG.day+40+rnd(31);
+ const bos=p=>MAG.dsx.filter(o=>o.p===p).length<DSX_MAX,free=["f","c","k","t","e"].filter(bos);if(!free.length)return;
+ MAG.dsxC=(MAG.dsxC||MAG.dsx.length);let n=MAG.dsxC++,kind=["tek","set","arsiv"][n%3];MAG.dsxN=MAG.day+40+rnd(31);
+ if(kind==="set"&&!["f","t","k","e"].every(bos))kind="tek";if(kind==="arsiv"&&!bos(n%2?"k":"e"))kind="tek";
  let os,d=null,nm=null,h,b;
  if(kind==="set"){const adj=DSX_ADJ[dsHash("set"+n)%DSX_ADJ.length];os=["f","t","k","e"].map(p=>dsxGen(n,p,adj));nm=adj;d=Object.assign({},DSX_BASE,{c:["c_mavi","c_gul","c_zum","c_keh","c_mor"][n%5]});
   h=`Cam ustaları yeni bir şişe tasarladı: ${adj}`;b=`Formu, cam deseni, kapağı ve etiketiyle baştan yeni bir şişe. Şirketler her parçayı ayrı ayrı değerlendirecek; beğenilen parçalar şişe tasarımına girecek`}
  else if(kind==="arsiv"){const p=n%2?"k":"e",o=dsxGen(n,p),A=dsxArsiv("ar"+n);os=[o];d=A.ds;nm=A.n==="Arşiv şişesi"?null:A.n;
   const an=A.n==="Arşiv şişesi"?null:A.n;h=an?`${an} şişesine yeni ${DSX_PN[p]} tasarımı: ${o.n.replace("✨ ","")}`:`Arşivdeki bir şişeye yeni ${DSX_PN[p]}: ${o.n.replace("✨ ","")}`;b=`Arşivdeki ${an?an+" şişesi":"bir şişe"} yeni ${DSX_PN[p]} ile yeniden yorumlandı. ${dsxUp(DS_CLS[o.c])} sınıfta, ${o.tl} TL. Şirketler beğenirse ${DSX_PN[p]} şişe tasarımına girecek`}
- else{const p=["f","c","k","t","e"][Math.floor(n/3)%5],o=dsxGen(n,p);os=[o];
+ else{let p=["f","c","k","t","e"][Math.floor(n/3)%5];if(!bos(p))p=free[n%free.length];const o=dsxGen(n,p);os=[o];
   h=`Cam ustaları yeni ${DSX_PN[p]} tanıttı: ${o.n.replace("✨ ","")}`;b=`Atölyeler parçayı ilk kez gösterdi; ${dsxUp(DS_CLS[o.c])} sınıfta, ${o.tl} TL. Şirketler önümüzdeki günlerde karar verecek: beğenirlerse parça şişe tasarımına girecek`}
  MAG.dsxP={os,oks:os.map(()=>rnd(100)<65),d,nm,end:MAG.day+8+rnd(7)};
  gzAdd({tp:"dsx",dsx:os[0].id,dsxos:os,dsxd:d,dsxnm:nm,v:"t",h,b})}
