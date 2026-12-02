@@ -1926,30 +1926,64 @@ function dsxTex(o){const c=o.col;let g="";
  else for(let r=0;r<12;r++)for(let i=0;i<7;i++)g+=`<path d="M${i*20+(r%2)*10-10} ${56+r*o.sp} q10 ${o.sp} 20 0" stroke="${c}" stroke-width="${o.r*.6}" fill="none"/>`;
  return `<g fill="${c}">${g}</g>`}
 // yeni parçayı oyuna kaydet: seçim listesine, aile beğenilerine, çizim fonksiyonlarına
-function dsxReg(o){const P=DS_PARTS.find(P=>P.k===o.p);if(!P||DS_O[o.id])return;const e=Object.assign({},o);
+// etiket: şekil + kâğıt rengi + çerçeve + yazı tipi (p137)
+function dsxLab(o,q){const x=q.lx,w=q.labW,t=q.lyTop,h=q.lh,cx=q.cx,y=t+h/2,f=o.bg,st=o.ln,sw=o.sw,in2=o.dbl?2.2:0;let p;
+ if(o.sh==="serit")p=`M${x-6} ${t} L${x+w+6} ${t} L${x+w+1} ${y} L${x+w+6} ${t+h} L${x-6} ${t+h} L${x-1} ${y} Z`;
+ else if(o.sh==="kemer")p=`M${x} ${t+h} L${x} ${t+6} Q${cx} ${t-8} ${x+w} ${t+6} L${x+w} ${t+h} Z`;
+ else if(o.sh==="bilet")p=`M${x} ${t} L${x+w} ${t} L${x+w} ${y-4} A4 4 0 0 0 ${x+w} ${y+4} L${x+w} ${t+h} L${x} ${t+h} L${x} ${y+4} A4 4 0 0 0 ${x} ${y-4} Z`;
+ else if(o.sh==="kalkan")p=`M${x} ${t} L${x+w} ${t} L${x+w} ${y+2} Q${x+w} ${t+h+2} ${cx} ${t+h+7} Q${x} ${t+h+2} ${x} ${y+2} Z`;
+ else if(o.sh==="elips")return `<ellipse cx="${cx}" cy="${y}" rx="${w/2+2}" ry="${h/2+5}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>${o.dbl?`<ellipse cx="${cx}" cy="${y}" rx="${w/2-1}" ry="${h/2+2}" fill="none" stroke="${st}" stroke-width=".5"/>`:""}`;
+ else p=`M${x+4} ${t} L${x+w-4} ${t} Q${x+w} ${t} ${x+w} ${t+4} L${x+w} ${t+h-4} Q${x+w} ${t+h} ${x+w-4} ${t+h} L${x+4} ${t+h} Q${x} ${t+h} ${x} ${t+h-4} L${x} ${t+4} Q${x} ${t} ${x+4} ${t} Z`;
+ return `<path d="${p}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>${o.dbl?`<rect x="${x+in2}" y="${t+in2}" width="${w-2*in2}" height="${h-2*in2}" rx="2" fill="none" stroke="${st}" stroke-width=".5"/>`:""}${o.orn?`<circle cx="${x+5}" cy="${y}" r="1.4" fill="${st}"/><circle cx="${x+w-5}" cy="${y}" r="1.4" fill="${st}"/>`:""}`}
+// parçanın çizimini kaydet (listeye koymadan)
+function dsxDraw(o){const e=Object.assign({},o);
  if(o.p==="f")Object.assign(e,{b:dsxForm(o),lw:Math.max(26,2*Math.min(o.ws,o.wb)-14),ly:o.yb,lcx:60});
  if(o.p==="k")CAPX[o.id]=(ty,kc)=>dsxCap(o,ty,kc);
  if(o.p==="t")TEXX[o.id]=()=>dsxTex(o);
- P.o.push(e);DS_O[o.id]=e;e.p=o.p;if(o.fam&&DS_FAM[o.fam]&&!DS_FAM[o.fam].y.includes(o.id))DS_FAM[o.fam].y.push(o.id)}
-function dsxGen(n){const R=dsxRnd("dsx|"+n+"|"+(MAG.co||"")),pk=a=>a[R(a.length)],c=R(3),adj=pk(DSX_ADJ),fams=Object.keys(DS_FAM),fam=pk(fams),p=["f","c","k","t"][n%4],id="x_"+p+n+"_"+R(1e4);
- const tl={f:[8,15,28],c:[8,15,30],k:[6,16,34],t:[6,12,26]}[p][c],o={id,p,c,tl,fam,dsx:1};
- if(p==="f"){Object.assign(o,{ty:52+R(30),ws:18+R(26),hs:10+R(30),wb:24+R(26),wa:20+R(24)});o.yb=Math.min(166,o.ty+o.hs+30+R(40));o.n="✨ "+adj+" "+(o.wb>o.ws+8?"amforası":o.ws>o.wb+8?"lalesi":o.wa<o.wb-10?"vazosu":"şişesi")}
- if(p==="c"){const h=R(360),s=35+R(50);Object.assign(o,{g:[dsxHsl(h,s,82),dsxHsl(h,s,38)],l:dsxHsl(h,s,55)});o.n="✨ "+adj+" "+["kızılı","turuncusu","sarısı","yeşili","yeşili","turkuazı","mavisi","mavisi","moru","moru","pembesi","kırmızısı"][Math.floor(h/30)%12]}
- if(p==="k"){Object.assign(o,{cap:pk(["kule","kure","disk","mucevher","kubbe"]),a:12+R(7),h:26+R(20),col:[dsxHsl(R(360),30+R(40),80),dsxHsl(R(360),30+R(40),35)]});o.n="✨ "+adj+" "+{kule:"kulesi",kure:"küresi",disk:"basamağı",mucevher:"mücevheri",kubbe:"kubbesi"}[o.cap]}
- if(p==="t"){Object.assign(o,{tex:pk(["nokta","capraz","dalga","yildiz","pul"]),sp:12+R(10),r:1+R(3),col:`rgba(255,255,255,.${4+R(4)})`});o.n="✨ "+adj+" "+{nokta:"noktaları",capraz:"çizgileri",dalga:"dalgaları",yildiz:"yıldızları",pul:"pulları"}[o.tex]}
- return o}
-const DSX_BASE={f:"f_yuv",c:"c_sef",k:"k_gum",e:"e_min",t:"t_duz"};
-// çizim için kaydet ama listeye koyma (tanıtılan ya da beğenilmeyen parça)
-function dsxTemp(o){if(DS_O[o.id])return;const e=Object.assign({},o);if(o.p==="f")Object.assign(e,{b:dsxForm(o),lw:Math.max(26,2*Math.min(o.ws,o.wb)-14),ly:o.yb,lcx:60});if(o.p==="k")CAPX[o.id]=(ty,kc)=>dsxCap(o,ty,kc);if(o.p==="t")TEXX[o.id]=()=>dsxTex(o);DS_O[o.id]=e}
-function dsxShow(x,ht){const o=x.dsxo||DS_O[x.dsx];if(!o)return"";dsxTemp(o);const id=o.id,d=Object.assign({},DSX_BASE,{[o.p]:id});if(o.p!=="c")d.c=["c_mavi","c_gul","c_zum","c_keh"][dsHash(id)%4];return `<div class="img gzb">${dsSvg(d,"YENİ","",ht||150,"dx"+dsHash(id)+(x.v||""))}</div>`}
-// p136 (CEKO): parça önce tanıtılır; 8–14 gün sonra şirketler karar verir: beğenilirse listeye girer, rağbet görmezse girmez
+ if(o.p==="e"){LABX[o.id]=q=>dsxLab(o,q);LABF[o.id]=[o.font,o.tx]}
+ return e}
+const dsxUp=t=>t.charAt(0).toLocaleUpperCase("tr")+t.slice(1);
+function dsxTemp(o){if(!DS_O[o.id])DS_O[o.id]=dsxDraw(o)}
+function dsxReg(o){const P=DS_PARTS.find(P=>P.k===o.p);if(!P||P.o.some(x=>x.id===o.id))return;const e=dsxDraw(o);e.p=o.p;
+ P.o.push(e);DS_O[o.id]=e;if(o.fam&&DS_FAM[o.fam]&&!DS_FAM[o.fam].y.includes(o.id))DS_FAM[o.fam].y.push(o.id)}
+const DSX_KELIME={f:o=>o.wb>o.ws+8?"amforası":o.ws>o.wb+8?"lalesi":o.wa<o.wb-10?"vazosu":"şişesi",c:o=>["kızılı","turuncusu","sarısı","yeşili","yeşili","turkuazı","mavisi","mavisi","moru","moru","pembesi","kırmızısı"][Math.floor(o.h/30)%12],k:o=>({kule:"kulesi",kure:"küresi",disk:"basamağı",mucevher:"mücevheri",kubbe:"kubbesi"})[o.cap],t:o=>({nokta:"noktaları",capraz:"çizgileri",dalga:"dalgaları",yildiz:"yıldızları",pul:"pulları"})[o.tex],e:o=>"etiketi"};
+function dsxGen(n,p,adj0){const R=dsxRnd("dsx|"+n+"|"+p+"|"+(MAG.co||"")),pk=a=>a[R(a.length)],c=R(3),adj=adj0||pk(DSX_ADJ),fam=pk(Object.keys(DS_FAM)),id="x_"+p+n+"_"+R(1e4);
+ const tl={f:[8,15,28],c:[8,15,30],k:[6,16,34],t:[6,12,26],e:[3,9,18]}[p][c],o={id,p,c,tl,fam,dsx:1};
+ if(p==="f"){Object.assign(o,{ty:52+R(30),ws:18+R(26),hs:10+R(30),wb:24+R(26),wa:20+R(24)});o.yb=Math.min(166,o.ty+o.hs+30+R(40))}
+ if(p==="c"){const h=R(360),s=35+R(50);Object.assign(o,{h,g:[dsxHsl(h,s,82),dsxHsl(h,s,38)],l:dsxHsl(h,s,55)})}
+ if(p==="k")Object.assign(o,{cap:pk(["kule","kure","disk","mucevher","kubbe"]),a:12+R(7),h:26+R(20),col:[dsxHsl(R(360),30+R(40),80),dsxHsl(R(360),30+R(40),35)]});
+ if(p==="t")Object.assign(o,{tex:pk(["nokta","capraz","dalga","yildiz","pul"]),sp:12+R(10),r:1+R(3),col:`rgba(255,255,255,.${4+R(4)})`});
+ if(p==="e"){const h=R(360),dark=R(4)===0,bg=dark?dsxHsl(h,30+R(40),22):dsxHsl(h,20+R(50),88);Object.assign(o,{sh:pk(["kose","serit","kemer","bilet","kalkan","elips"]),bg,ln:dark?dsxHsl((h+40)%360,60,70):dsxHsl(h,45,30),sw:.6+R(10)/10,dbl:R(2),orn:R(2),tx:dark?"#f6ecd2":dsxHsl(h,50,20),font:pk(["'Cinzel',Georgia,serif","'IM Fell English',Georgia,serif","'Old Standard TT',Georgia,serif","'Caveat',cursive","'Special Elite',monospace","Georgia,serif"])})}
+ o.n="✨ "+adj+" "+DSX_KELIME[p](o);const used=new Set(DS_PARTS.flatMap(P=>P.o.map(x=>x.n)).concat((MAG.dsx||[]).map(x=>x.n)));for(let i=2;used.has(o.n)&&i<9;i++)o.n="✨ "+adj+" "+DSX_KELIME[p](o)+" "+["","","II","III","IV","V","VI","VII","VIII"][i];return o}
+const DSX_BASE={f:"f_yuv",c:"c_sef",k:"k_gum",e:"e_min",t:"t_duz"},DSX_PN={f:"şişe formu",c:"cam rengi",k:"kapak",t:"cam deseni",e:"etiket"};
+function dsxShow(x,ht){const os=x.dsxos||(x.dsxo?[x.dsxo]:[]);os.forEach(dsxTemp);if(!os.length&&!DS_O[x.dsx])return"";
+ let d=x.dsxd?Object.assign({},x.dsxd):Object.assign({},DSX_BASE);os.forEach(o=>d[o.p]=o.id);if(!x.dsxd&&!os.some(o=>o.p==="c"))d.c=["c_mavi","c_gul","c_zum","c_keh"][dsHash(os[0].id)%4];
+ return `<div class="img gzb">${dsSvg(d,x.dsxnm||"YENİ","",ht||150,"dx"+dsHash(JSON.stringify(d))+(x.v||""))}</div>`}
+// arşivden bir şişe: kayıtlı tasarımlarım, sonra formüllerimin şişeleri, yoksa hazır bir şişe
+function dsxArsiv(seed){const L=(ARSIV||[]).filter(r=>r.ds).map(r=>({ds:r.ds,n:r.name||r.n})).concat((MAG.fl||[]).filter(d=>d.ds).map(d=>({ds:d.ds,n:d.name})));
+ if(L.length){const r=L[dsHash(seed)%L.length];return {ds:Object.assign({},r.ds),n:r.n&&!/Adsız/.test(r.n)?r.n:"Arşiv şişesi"}}return {ds:dsAuto(seed,"Çiçeksi",3,"kalite"),n:"Arşiv şişesi"}}
+// p136/p137 (CEKO): üç çeşit haber: tek parça · komple yeni şişe (parçalar ayrı ayrı değerlendirilir) · arşivdeki şişeye yeni kapak ya da etiket. Önce tanıtım, 8–14 gün sonra karar: beğenilen parça listeye girer
 function dsxTick(){if(!MAG.evd)return;MAG.dsx=MAG.dsx||[];
- const Q=MAG.dsxP;if(Q&&MAG.day>=Q.end){const o=Q.o,P=DS_PARTS.find(P=>P.k===o.p),nm=o.n.replace("✨ ",""),sir=SIRD(SIR[dsHash(o.id)%SIR.length][0]).n;MAG.dsxP=null;
-  if(Q.ok){MAG.dsx.push(o);dsxReg(o);gzAdd({tp:"dsx",dsx:o.id,dsxo:o,v:"e",h:`${nm} beğenildi, şişe tasarımına girdi`,b:`Şirketler cam ustalarının yeni ${P.n.toLocaleLowerCase("tr")} parçasını çok sevdi; ilk siparişi ${sir} verdi. ${DS_CLS[o.c]} sınıfta, ${o.tl} TL; ${o.fam.toLocaleLowerCase("tr")} kokulara yakışıyor. Şişe tasarımında artık sen de seçebilirsin`})}
-  else gzAdd({tp:"dsx",dsx:o.id,dsxo:o,v:"h",h:`${nm} rağbet görmedi`,b:`Cam ustalarının yeni ${P.n.toLocaleLowerCase("tr")} parçası şirketlerden beklediği ilgiyi görmedi. ${sir} “${pickA(["fazla gösterişli","müşterimize göre değil","rafta sönük kalıyor","fiyatına değmez"])}” dedi. Parça üretime girmeyecek`});return}
+ const Q=MAG.dsxP;if(Q&&MAG.day>=Q.end){MAG.dsxP=null;
+  const os=Q.os||[Q.o],oks=Q.oks||[Q.ok],sir=SIRD(SIR[dsHash(os[0].id)%SIR.length][0]).n,yes=os.filter((o,i)=>oks[i]),no=os.filter((o,i)=>!oks[i]),nm=o=>o.n.replace("✨ ","");
+  yes.forEach(o=>{MAG.dsx.push(o);dsxReg(o)});const pic={tp:"dsx",dsx:os[0].id,dsxos:os,dsxd:Q.d,dsxnm:Q.nm,v:"e"};
+  if(os.length===1){const o=os[0];
+   if(yes.length)gzAdd(Object.assign(pic,{h:`${nm(o)} beğenildi, şişe tasarımına girdi`,b:`Şirketler yeni ${DSX_PN[o.p]} tasarımını çok sevdi; ilk siparişi ${sir} verdi. ${dsxUp(DS_CLS[o.c])} sınıfta, ${o.tl} TL; ${o.fam.toLocaleLowerCase("tr")} kokulara yakışıyor. Şişe tasarımında artık sen de seçebilirsin`}));
+   else gzAdd(Object.assign(pic,{h:`${nm(o)} rağbet görmedi`,b:`Yeni ${DSX_PN[o.p]} tasarımı şirketlerden beklediği ilgiyi görmedi. ${sir} “${pickA(["fazla gösterişli","müşterimize göre değil","rafta sönük kalıyor","fiyatına değmez"])}” dedi. Parça üretime girmeyecek`}))}
+  else gzAdd(Object.assign(pic,{h:yes.length===os.length?`${Q.nm} şişesi tam not aldı`:yes.length?`${Q.nm} şişesine karışık tepki`:`${Q.nm} şişesi rağbet görmedi`,
+   b:`${yes.length?`Beğenilip şişe tasarımına girenler: ${yes.map(o=>`${nm(o)} (${DSX_PN[o.p]})`).join(", ")}. `:""}${no.length?`Rağbet görmeyenler: ${no.map(o=>`${nm(o)} (${DSX_PN[o.p]})`).join(", ")}. `:""}${yes.length?`İlk siparişi ${sir} verdi`:`${sir} “müşterimize göre değil” dedi`}`}));return}
  if(Q)return;if(MAG.dsxN==null){MAG.dsxN=MAG.day+20+rnd(20);return}if(MAG.day<MAG.dsxN)return;
- MAG.dsxC=(MAG.dsxC||MAG.dsx.length);const o=dsxGen(MAG.dsxC++);MAG.dsxN=MAG.day+40+rnd(31);MAG.dsxP={o,end:MAG.day+8+rnd(7),ok:rnd(100)<65};
- const P=DS_PARTS.find(P=>P.k===o.p);gzAdd({tp:"dsx",dsx:o.id,dsxo:o,v:"t",h:`Cam ustaları yeni ${P.n.toLocaleLowerCase("tr")} tanıttı: ${o.n.replace("✨ ","")}`,b:`Atölyeler parçayı ilk kez gösterdi; ${DS_CLS[o.c]} sınıfta, ${o.tl} TL. Şirketler önümüzdeki günlerde karar verecek: beğenirlerse parça şişe tasarımına girecek`})}
+ MAG.dsxC=(MAG.dsxC||MAG.dsx.length);const n=MAG.dsxC++,kind=["tek","set","arsiv"][n%3];MAG.dsxN=MAG.day+40+rnd(31);
+ let os,d=null,nm=null,h,b;
+ if(kind==="set"){const adj=DSX_ADJ[dsHash("set"+n)%DSX_ADJ.length];os=["f","t","k","e"].map(p=>dsxGen(n,p,adj));nm=adj;d=Object.assign({},DSX_BASE,{c:["c_mavi","c_gul","c_zum","c_keh","c_mor"][n%5]});
+  h=`Cam ustaları yeni bir şişe tasarladı: ${adj}`;b=`Formu, cam deseni, kapağı ve etiketiyle baştan yeni bir şişe. Şirketler her parçayı ayrı ayrı değerlendirecek; beğenilen parçalar şişe tasarımına girecek`}
+ else if(kind==="arsiv"){const p=n%2?"k":"e",o=dsxGen(n,p),A=dsxArsiv("ar"+n);os=[o];d=A.ds;nm=A.n==="Arşiv şişesi"?null:A.n;
+  const an=A.n==="Arşiv şişesi"?null:A.n;h=an?`${an} şişesine yeni ${DSX_PN[p]} tasarımı: ${o.n.replace("✨ ","")}`:`Arşivdeki bir şişeye yeni ${DSX_PN[p]}: ${o.n.replace("✨ ","")}`;b=`Arşivdeki ${an?an+" şişesi":"bir şişe"} yeni ${DSX_PN[p]} ile yeniden yorumlandı. ${dsxUp(DS_CLS[o.c])} sınıfta, ${o.tl} TL. Şirketler beğenirse ${DSX_PN[p]} şişe tasarımına girecek`}
+ else{const p=["f","c","k","t","e"][Math.floor(n/3)%5],o=dsxGen(n,p);os=[o];
+  h=`Cam ustaları yeni ${DSX_PN[p]} tanıttı: ${o.n.replace("✨ ","")}`;b=`Atölyeler parçayı ilk kez gösterdi; ${dsxUp(DS_CLS[o.c])} sınıfta, ${o.tl} TL. Şirketler önümüzdeki günlerde karar verecek: beğenirlerse parça şişe tasarımına girecek`}
+ MAG.dsxP={os,oks:os.map(()=>rnd(100)<65),d,nm,end:MAG.day+8+rnd(7)};
+ gzAdd({tp:"dsx",dsx:os[0].id,dsxos:os,dsxd:d,dsxnm:nm,v:"t",h,b})}
+
 let MAG=lsGet("p2.mag");if(!MAG||MAG.cash==null)MAG={cash:START_CASH,co:ME_NM,items:[],day:0};MAG.co=ME_NM;
 (MAG.dsx||[]).forEach(dsxReg);GZ_EK.dsx="";GZ_IC.dsx="sise";
 function magSave(){lsSet("p2.mag",MAG);try{if(G&&G.sel&&G.P)lsSet("p2.g",G)}catch(e){}}
