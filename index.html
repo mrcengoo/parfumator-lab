@@ -371,6 +371,16 @@ table.fin{width:100%;border-collapse:collapse;font-size:14px}table.fin th{text-a
 .gz .img{aspect-ratio:1/1;width:100%;height:auto;max-width:200px;box-sizing:border-box;background:#FBF8F2;border:1px solid #000;border-radius:10px;padding:8px}
 .gz .gfr,.gz .gfl{width:min(40%,200px)!important}
 @media (max-width:760px){.gz .x,.gz .x p,.gz .p>p{font-size:16px;line-height:1.6}.gz .img{max-width:150px}.gz .img.mask,.gz .img.prt{padding:3px}.gz .gfr,.gz .gfl{width:42%!important}.gz .p.m1 .gfr,.gz .p.m1 .gfl{width:60%!important}}
+
+/* p129 (CEKO 2026-12-02): Yarışmalar şirket kartları gibi beyaz + siyah çerçeve; gazete yazıları site yazı tipinde */
+.yzc{background:#fff;border:1px solid #000;border-radius:10px}
+.yzc h3{font:700 16px/1.2 var(--fb)}
+.yzr{border:1px solid #ddd}
+.gz{font-family:var(--fb)}
+.gz .x,.gz .x p,.gz .p>p{font:16px/1.55 var(--fb);letter-spacing:0}
+.gz table{font:14px/1.45 var(--fb)}
+.gz th,.gz .d,.gz .mast .u,.gz .ft{font:12px var(--fu);letter-spacing:.06em}
+.gz small{font-size:12px}
 </style>
 </head>
 <body>
@@ -1024,8 +1034,7 @@ function sirCard(c){const C=SIRD(c),st=EV().cos[c],v=st.view.me??50,back=(UI.coB
  <div class="row"><span class="lbl">sana bakışı</span><b class="${v>=60?"ok":v<40?"bad":""}">${v}/100</b></div></div>`}
 function sirketHtml(){EV();return `<div class="sheet"><div class="spread"><h2>🏢 Şirketler (11)</h2><span class="lbl">gün ${MAG.day}</span></div><div class="muted">Şirketler formül satın alır; üretimi, nakliyeyi ve satışı kendileri yapar. Kartın arkasında hangi parfümü kimden aldığı, kaç sattığı ve parfümatörlere bakışı var.</div>
  <div class="hgrid" style="margin-top:8px">${SIR.map(r=>sirCard(r[0])).join("")}</div>
- <h2 style="margin-top:14px">👑 Üst segment (yakında)</h2><div class="muted">Markada son nokta. Her kaliteyi almazlar; ileride açılacaklar.</div>
- <div class="hgrid" style="margin-top:8px">${UST.map(([ic,n,need])=>`<div class="lcard" style="border:1px dashed #000;opacity:.85"><div class="spread"><b>${ic} ${esc(n)}</b><span class="lbl">🔒 kilitli</span></div><div class="mnote">🌍 Dünya şöhretin <b>${need} ülke</b> olunca açılır (sen: ${worldOf("me").length})</div><div class="mnote">Ana koku: — · Yan koku: —</div><div class="mnote">Ülkeler: — · Müşteriler: —</div><div class="mnote">İstekleri: —</div><div class="mnote">Şişe bütçesi: —</div></div>`).join("")}</div></div>`+pfBoard()}
+ </div>`+pfBoard()}
 const UST=[["💎","Aurum Royale",25],["🗝️","Atelier Nadir",15],["👑","Saray & Taç",35]];
 // 🌍 dünya şöhreti: parfümlerinin tanındığı farklı ülkeler
 function tanAdd(E,fid,us){E.tan=E.tan||{};const a=E.tan[fid]=E.tan[fid]||[];us.forEach(u=>{if(!a.includes(u))a.push(u)})}
@@ -1249,7 +1258,7 @@ function genelHtml(){const E=EV(),nx=Math.max(0,(MAG.invNext||0)-MAG.day),mine=S
  <div class="scroll"><table><thead><tr><th>Ödül</th><th>Neye bakılır</th><th>Kazanan</th></tr></thead><tbody>${[["🏅 Yılın Parfümü","en yüksek genel puan"],["⏳ En Kalıcı","kalıcılık"],["🌬️ En Uzağa Yayılan","yayılım"],["💎 En Nadir","nadirlik"],["✨ En Özgün","özgünlük"],["🧴 En Çok Satan","satılan şişe"]].map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>—</td></tr>`).join("")}</tbody></table></div></div>`;
  return h+pfBoard()}
 function dunyaHtml(){const W=worldOf("me");
- return `<div class="sheet"><div class="spread"><h2>🌍 Dünya Şöhreti</h2><span class="lbl">${W.length} / ${ULKE.length} ülke</span></div><div class="muted">Parfümlerin hangi şirketle anlaşırsan o şirketin ülkelerinde tanınır. Telif bitince parfümünü başka ülkelerde çalışan bir şirkete verirsen şöhretin büyür; daha önce tanındığı ülkede parfüm daha hızlı satar ve teklifler artar. Üst segment şirketler şöhretle açılır.</div>
+ return `<div class="sheet"><div class="spread"><h2>🌍 Dünya Şöhreti</h2><span class="lbl">${W.length} / ${ULKE.length} ülke</span></div><div class="muted">Parfümlerin hangi şirketle anlaşırsan o şirketin ülkelerinde tanınır. Telif bitince parfümünü başka ülkelerde çalışan bir şirkete verirsen şöhretin büyür; daha önce tanındığı ülkede parfüm daha hızlı satar ve teklifler artar.</div>
  <div style="font-size:20px;line-height:1.6">${W.length?W.map(u=>ulFl(u)).join(" "):"<span class=\"mnote\">Henüz hiçbir ülkede tanınmıyorsun.</span>"}</div>
  <div class="mnote">${PFR.slice(1).map(p=>`${esc(p[1])}: ${worldOf(p[0]).length} ülke`).join(" · ")}</div></div>`}
 function dayPass(){rkInit();MAG.day++;const news=[];mktTick(news);evDay(news);if(MAG.day%30===0)yzClose(news);brTick(news);ktTick(news);if(G.done&&G.done.rdEnd===MAG.day){news.push(`AR-GE bitti: ${G.done.name} laboratuvardan çıktı, 📜 Formüllerim'de`);flAll()}
