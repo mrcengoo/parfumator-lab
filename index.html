@@ -3131,7 +3131,7 @@ function brTiles(b,C){const N=allNotes(),on=G.brief===b.id&&N.length,fs=famShare
   ["🍾","Şişe",sMaxYok(b)?`en az ${tl(b.sMin)}`:`${tl(b.sMin)}–${tl(b.sMax)}`,null],
   ["⭐","Genel puan",`en az ${b.minG}`,null],
   b.org?["🌱","Doğallık",`en az %${b.org}`,on?orgPct(N)>=b.org:null]:null,
-  b.u?[ulFl(b.u),"Ülke",esc(ULD(b.u).n),null]:null].concat(C.mt.map(t=>{const M=MTD(t);return M?[IMG.mt[M.id]?`<img class="nbmt" src="${IMG.mt[M.id]}" alt="">`:M.ic,"Müşteri",esc(M.n),null]:null})).concat([
+  null].concat(C.mt.map(t=>{const M=MTD(t);return M?[IMG.mt[M.id]?`<img class="nbmt" src="${IMG.mt[M.id]}" alt="">`:M.ic,"Müşteri",esc(M.n),null,b.u?`${ulFl(b.u)} ${esc(ULD(b.u).n)} mağazaları`:""]:null})).concat([
   ...LAY.map(L=>{const nm=ks=>ks.map(k=>esc(NB[k].tr)).join(", ")||"—";if(b.keys)return [LAY_IC[L],`${LN[L]} notalar`,nm(b.keys[L]),null,"müşterinin notası, sabit"];
    const lv=brLv(b).filter(k=>NB[k]&&NB[k].l===L),n=b.hid?okuN():0,co=b.hid?b.hid.slice(0,n).filter(h=>h.l===L):[],gz=b.hid?b.hid.slice(n).filter(h=>h.l===L).length:0,have=on&&lv.length&&lv.every(k=>G.sel[L].some(x=>x.k===k))?true:null;
    return [LAY_IC[L],`${LN[L]} notalar`,nm(lv),have,[co.length?`📖 ${co.map(h=>esc(NB[h.k].tr)).join(", ")}`:"",gz?`🔒 ${gz} gizli`:""].filter(Boolean).join(" · ")]}),
