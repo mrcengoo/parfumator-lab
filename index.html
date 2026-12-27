@@ -507,6 +507,7 @@ svg.kic{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;st
 .nszw{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #3b2a22;border-radius:999px;font:700 10px var(--fu);padding:0 5px;white-space:nowrap}
 @media (max-width:800px){.ntile.nsez{grid-column:1/-1;order:-1}}
 .geni{width:38px;height:38px;vertical-align:middle;margin-left:4px}
+.nbmt{width:44px;height:44px;border-radius:50%;border:1.5px solid #3b2a22;object-fit:cover;background:#FCEEBE}
 </style>
 </head>
 <body>
@@ -3113,7 +3114,7 @@ function famBars(fs,ft){if(!fs.length)return `<div class="mu">Nota seçince aile
 function revMini(){const R=revMt();return `<div class="nrev"><div class="ntl">🔥 Bu ay revaçta · ${revKal()} gün</div>${R.map(M=>`<div class="nrm">${gzAva(M)}<div><b>${esc(M.n)}</b><div>${M.fam.length?M.fam.map(f=>FAM_IC[f]||"").join(""):"💎 nadir"}</div></div></div>`).join("")}</div>`}
 brSumHtml=function(){const b=brOf();if(!b)return `<div class="nbr bos"><div class="nbrh"><span class="nbrem">📨</span><span class="nbrt"><b>Açık sipariş yok</b><span class="mu">bir sonraki ~${Math.max(1,(MAG.nextBr||0)-MAG.day)} gün</span></span></div></div>`;
  const C=SIRD(b.co),k=b.end-MAG.day;
- return `<div class="nbr"><button class="nbrh" data-act="brtog" aria-expanded="${!!UI.brOpen}"><span class="nbrem">${MASK(b.co)}</span><span class="nbrt"><span class="ntl">📨 Sipariş · ${b.ac?"🏁 açık yarış":"🎯 sana özel"}</span><b>${esc(C.n)}</b><span class="nbrmt">${C.mt.map(t=>mtIc(MTD(t))).join("")}</span></span><span class="nbrg">⏳ ${k} gün kaldı</span><span class="nbra">${UI.brOpen?"▴":"▾"}</span></button>${UI.brOpen?brTiles(b,C):""}</div>`}
+ return `<div class="nbr"><button class="nbrh" data-act="brtog" aria-expanded="${!!UI.brOpen}"><span class="nbrem">${MASK(b.co)}</span><span class="nbrt"><span class="ntl">📨 Sipariş · ${b.ac?"🏁 açık yarış":"🎯 sana özel"}</span><b>${esc(C.n)}</b></span><span class="nbrg">⏳ ${k} gün kaldı</span><span class="nbra">${UI.brOpen?"▴":"▾"}</span></button>${UI.brOpen?brTiles(b,C):""}</div>`}
 function brTiles(b,C){const N=allNotes(),on=G.brief===b.id&&N.length,fs=famShares(),{z}=curSez();let fc=null;if(on){const c=costs(60,3);fc=c.ham+c.fire+c.alk+c.isc+c.nak}
  const T=[[FAM_IC[b.fam]||"🧴","Ana aile",esc(b.fam)+(b.yan&&!b.keys?` <span class="mu">+ ${esc(b.yan)}</span>`:""),on?fs[0][0]===b.fam:null],
   b.keys?null:[sezImg(brSez(b),"sezt"),"Mevsim",brSez(b),on?z===brSez(b):null],
@@ -3125,7 +3126,7 @@ function brTiles(b,C){const N=allNotes(),on=G.brief===b.id&&N.length,fs=famShare
   ["🍾","Şişe",sMaxYok(b)?`en az ${tl(b.sMin)}`:`${tl(b.sMin)}–${tl(b.sMax)}`,null],
   ["⭐","Genel puan",`en az ${b.minG}`,null],
   b.org?["🌱","Doğallık",`en az %${b.org}`,on?orgPct(N)>=b.org:null]:null,
-  b.u?[ulFl(b.u),"Ülke",esc(ULD(b.u).n),null]:null].filter(Boolean);
+  b.u?[ulFl(b.u),"Ülke",esc(ULD(b.u).n),null]:null].concat(C.mt.map(t=>{const M=MTD(t);return M?[IMG.mt[M.id]?`<img class="nbmt" src="${IMG.mt[M.id]}" alt="">`:M.ic,"Müşteri",esc(M.n),null]:null})).filter(Boolean);
  return `<div class="nbrb"><div class="nbrtl">${T.map(([ic,l,v,o])=>`<div class="nbt ${o===true?"y":o===false?"n":""}"><div class="nbti">${ic}</div><span class="ntl">${l}</span><b>${v}</b>${ntOk(o)}</div>`).join("")}</div>
  <div class="row">${b.st==="acik"?`<button class="btn" data-act="brtake">🧬 Siparişi masaya al</button>`:`<span class="mu">${G.brief===b.id?"✔ Sipariş masada":""}</span>`}<button class="btn ghost" data-act="brdet">${UI.brDet?"Ayrıntıları gizle ▴":"📄 Ayrıntılar ▾"}</button></div></div>`}
 // ---- Genel Bakış ----
