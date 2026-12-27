@@ -514,6 +514,7 @@ svg.kic{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;st
 .nkb:hover:not([disabled]){opacity:.8}.nkb[disabled]{cursor:default}.nkb.on{opacity:1;filter:none;background:#FFF6E8;border:2px solid #3b2a22;box-shadow:0 2px 0 #3b2a22}.nkimg{width:40px;height:40px}.nkb b{font-size:13px}.nkn{font-size:11.5px;color:#5a4a40;line-height:1.2}
 .ntile.nkal .nsz3{margin-top:6px}@media (max-width:800px){.ntile.nkal{grid-column:1/-1;order:-2}}
 #nav.navmin .topnav{display:none}
+.kpu{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}.kpu span{font-weight:700;font-size:15px}.kpu b{font-size:32px;line-height:1;font-family:var(--fd,Georgia,serif);color:#241914;background:#FCEEBE;border:2px solid #3b2a22;border-radius:12px;padding:4px 12px}
 </style>
 </head>
 <body>
@@ -593,7 +594,7 @@ function canliSise(fs){const fr=(L,i)=>Math.min(1,G.sel[L].length/(G.pat[i]||1))
 // 🗣️ Koklat sonrası kimyagerin konuşma balonu
 const KOK_SOZ=m=>m>=80?["😍","Ooo, bu harika olmuş!"]:m>=68?["😊","Güzel gidiyor, az kaldı."]:m>=55?["🤔","Fena değil ama bir şey eksik."]:m>=40?["😕","Hmm, bu karışım pek oturmadı."]:["😖","Ah, bu hiç olmamış!"];
 function kokBalon(){const k=G.kok&&!G.done&&G.log[0]===G.kok.t?G.kok:null;if(!k)return `<div class="kokb bos">${PRT(KD.kim.n)}<div class="kb"><b>${esc(KD.kim.n)}</b><div>Notaları seç, oranları ayarla, sonra <b>Koklat</b>'a bas; ben koklayıp söyleyeyim.</div></div></div>`;
- const[e,t]=KOK_SOZ((k.lo+k.hi)/2);return `<div class="kokb">${PRT(KD.kim.n)}<div class="kb"><b>${esc(KD.kim.n)}</b><div class="ks">${e} “${t}”</div><div class="mnote">${esc(k.t)}</div></div></div>`}
+ const[e,t]=KOK_SOZ((k.lo+k.hi)/2);return `<div class="kokb">${PRT(KD.kim.n)}<div class="kb"><b>${esc(KD.kim.n)}</b><div class="ks">${e} “${t}”</div><div class="kpu"><span>Tahmini kalite</span><b>${k.lo===k.hi?k.lo:k.lo+"–"+k.hi}</b></div><div class="mnote">${esc(k.t.replace(/^Tahminim:[^.]*\.\s*/,""))}</div></div></div>`}
 function koklat(){if(G.hak<=0||!complete())return;G.hak--;const s=score(),e=G.P.err,D=Math.min(G.P.cap,s.D+5*kf("kim","hkal")),lo=Math.max(0,Math.round(D-Math.random()*2*e)),hi=Math.min(100,lo+2*e);
  let txt=`Tahminim: kalite puanı ${lo===hi?lo:lo+"–"+hi} arası.`;
  if(G.P.hint===1)txt+=(1-s.S1)>=(1-s.S2)*.4?" Sorun daha çok katmanların ağırlığında.":" Katmanlar yerinde gibi; notaların payları dağınık.";
