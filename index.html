@@ -31,6 +31,7 @@ header{display:grid;gap:4px;text-align:center;border-bottom:3px double var(--rul
 h1{font:400 clamp(26px,5vw,38px)/1.05 var(--fd);letter-spacing:.05em;margin:0;text-wrap:balance}
 .sub{font-style:italic;color:var(--ink2)}
 h2{font:400 21px/1.2 var(--fd);letter-spacing:.04em;margin:0}
+.card.kslk{background:#ece7dd!important;border-style:dashed!important}.card.kslk>*{opacity:.8}.card.kslk.hazir{background:#fff4d6!important;border-style:solid!important}.card.kslk.hazir>*{opacity:1}.kslk>b,.kslk .spread b{color:#5a4a40}.kesrow{display:flex;gap:16px;font-size:15px}.kesc .btn{margin-top:6px;align-self:flex-start}.kesal.on{font-size:13px;color:#2f6a1f}
 .lbl{font:12px var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--rule);padding:16px;display:grid;gap:12px;min-width:0}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -1215,7 +1216,7 @@ function rehberHtml(){const sec=(t,b)=>`<details><summary>${t}</summary><div cla
   ["🌍 Tanındığı ülkeler","Satış ve teklifleri artırır","Parfümün satıldığı her ülke listeye eklenir"]])}`));
  S.push(sec("🌱 Organik ve doğal parfüm",`${ul([`Her hammaddenin kartında 🌱 Doğal ya da 🧪 Sentetik yazar. Doğal: bitkiden, çiçekten, reçineden elde edilenler (${Object.keys(NB).filter(k=>!NB[k].mol&&orgRaw(k)==="dogal").length} hammadde). Sentetik: laboratuvar molekülleri ve akorlar. Biyoteknoloji yarım sayılır.`,"Keşif molekül ve akorları, tarifi doğal hammaddeyle yapılabiliyorsa doğal sayılır.","AR-GE'de 🌱 Doğallık göstergesi formülün yüzde kaçının doğal olduğunu gösterir. %"+ORG_MIN+" ve üstü parfüm 🌱 Organik sayılır.","Çoğu müşteri organiğe bakmaz; kalite ve koku önce gelir. Her şirketin kartında müşterilerinin yüzde kaçının organik aradığı yazar (%5–40). Bu pay kadar şirket doğal parfüme küçük bir artı verir, organik müşteriler de onu biraz daha çok alır.","🌱 Organik sipariş: organik payı yüksek şirketlerden gelir, en az %"+ORG_MIN+" doğal ister. Altındaki formül fazla sentetik sayılır ve elenir; kalıcılık ve yayılım şartı 10 puan düşüktür; %95 ve üstü doğal ücrete +%5 getirir.","Takas: doğal notalar genelde pahalı ve daha az kalıcıdır; molekül ve akor nadirlik ve özgünlük katar."])}`));
  S.push(sec("🍾 Şişeler",`<p>Şişe form, renk, doku, kapak ve etiketten oluşur. Şişe tasarımı şirket puanına girer:</p>${ul(["<b>Şişe puanı</b> (0–100): 60'ın üstü puan getirir, altı götürür. 75+ beğenilir, 45 altı zayıf sayılır.","<b>Lüks / sade uyumu:</b> lüks şirket sade şişeyi, ucuz şirket lüks şişeyi sevmez.","<b>Şişe bütçesi:</b> her şirket şişeye para ayırır (fiyat gücüne göre "+[1,2,3,4].map(i=>`${tl(SISE_BUT[i][0])}–${tl(SISE_BUT[i][1])}`).join(", ")+"). Bütçe içinde +0,5, dışında −1,5'e kadar.","<b>Bölgesel parçalar:</b> Orta Doğu, Afrika ve Güney Amerika parçaları o bölgede satan şirkete parça başı +0,4 (en çok +1,2).","<b>Maliyet:</b> şişe birim maliyete eklenir.","<b>Şişeyi düzelt:</b> siparişte şirket \"alırım ama şişeyi düzelt\" derse bir kez şişeyi değiştirip gönderebilirsin."])}`));
- S.push(sec("🔓 Keşifler (molekül ve akor)",`${ul([`<b>Seviyeyle açılır:</b> ${Object.keys(MOLS).length} molekül ve ${ACD.length} akor var. Seviye atladıkça birkaçı açılır, kutlama çıkar. Hepsi seviye 10 civarında açılmış olur.`,"<b>Nerede:</b> 🌿 Hammadde → 🔐 Keşiflerim. Orada sıradaki keşfin hangi seviyede açılacağı da yazar. AR-GE'de nota listesinin en üstünde durur.","<b>Kimyager:</b> Keşif yeteneği molekül ve akorları 2 seviyeye kadar erken açar.","<b>Faydası:</b> molekül ve akor nadirliği ve özgünlüğü artırır. Bir akoru ilk kullandığın parfüm +20 özgünlük alır. İmza ve Taç parfümler için akor gerekir.","<b>Gazete:</b> rakip laboratuvarlardan yeni molekül haberleri gelir."])}`));
+ S.push(sec("🔓 Keşifler (molekül ve akor)",`${ul([`<b>Seviye + para:</b> ${Object.keys(MOLS).length} molekül ve ${ACD.length} akor var. Seviye atladıkça birkaçı satın alınabilir olur, parayla açarsın. İlk 5 akor bedava.`,`<b>Fiyat:</b> akorlar ${tl(30000)}–${tl(150000)}, moleküller ${tl(120000)}–${tl(560000)}. Keşifler seviye 2 ile 26 arasında açılır. İleri seviyedekiler daha pahalı. Molekül isteyen akor için önce o molekülü almalısın.`,"<b>Nerede:</b> 🌿 Hammadde → 🔐 Keşiflerim. Hepsi orada durur: kilitliyse hangi seviyede açılacağı ve fiyatı yazar. Açtıkların AR-GE'de nota listesinin en üstünde durur.","<b>Kimyager:</b> Keşif yeteneği keşifleri 2 seviyeye kadar erken açar ve %30'a kadar ucuzlatır.","<b>Faydası:</b> molekül ve akor nadirliği ve özgünlüğü artırır. Bir akoru ilk kullandığın parfüm +20 özgünlük alır. İmza ve Taç parfümler için akor gerekir.","<b>Gazete:</b> rakip laboratuvarlardan yeni molekül haberleri gelir."])}`));
  const skR=r=>KSK[r].sk.map(([k,n,d])=>[n,d]);
  S.push(sec("👥 Çalışanlar ve yetenekler",`<p>Her parfümü bitirdiğinde deneyim kazanırsın (10 + kalite/4). Genel seviye her yükseldiğinde <b>${LV_PTS} yetenek puanı</b> alırsın ve 👥 Kadro'da istediğin yeteneğe dağıtırsın. Genel seviye en çok ${LV_MAX} olur, yani bütün yetenekleri 20 yapamazsın: hangisini büyüteceğini seçmen gerekir. Yetenekler 1'den 20'ye çıkar.</p>
  <h4>🧑‍🎨 Parfümatör (sen)</h4>${tb(["Yetenek","Ne işe yarar"],skR("parf"))}<p>Parfümatör yeteneklerinin ortalaması rütbeni belirler: 7 altı Acemi, 14 altı Kalfa, üstü Usta.</p>
@@ -1533,9 +1534,14 @@ function regMol(id){if(NB[id])return;NB[id]=molNote(id);byL[MOLS[id].l].push(id)
 Object.keys(LAB.mol).forEach(id=>{if(MOLS[id])regMol(id)});
 const molCount=()=>Object.keys(LAB.mol).length;
 // p154 (CEKO 2026-12-27): Laboratuvar sekmesi kalktı; moleküller ve akorlar seviye atladıkça kendiliğinden açılır (Hammadde → 🔐 Keşiflerim)
-const UNL_MOL=[2,3,3,4,5,5,6,7,8,9];
-function unlLv(t,id){if(t==="m")return UNL_MOL[Object.keys(MOLS).indexOf(id)]||9;const a=ACDD(id);if(a.mol)return Math.max(...a.mol.map(m=>unlLv("m",m)))+1;return 1+Math.floor(ACD.filter(x=>!x.mol).indexOf(a)/5)}
+const UNL_MOL=[3,5,7,9,11,13,16,19,22,25];
+function unlLv(t,id){if(t==="m")return UNL_MOL[Object.keys(MOLS).indexOf(id)]||9;const a=ACDD(id);if(a.mol)return Math.max(...a.mol.map(m=>unlLv("m",m)))+1;const j=ACD.filter(x=>!x.mol).indexOf(a);return j<5?1:2+Math.floor((j-5)*23/37)}
 const unlErken=()=>Math.round(2*kf("kim","formul")),unlOk=L=>L-unlErken()<=(KD.lv||1);
+const kesInd=()=>.3*kf("kim","formul"),kesFiy=(t,id)=>{const L=unlLv(t,id),b=t==="m"?120000+(L-3)*20000:30000+(L-2)*5000;return Math.round(b*(1-kesInd())/500)*500},kesBedava=(t,id)=>t==="a"&&unlLv(t,id)===1,kesVar=(t,id)=>!!(t==="m"?LAB.mol[id]:LAB.akor[id]);
+function kesOnk(id){const a=ACDD(id);return a&&a.mol&&!a.mol.some(m=>LAB.mol[m])?a.mol:null}
+function kesAl(t,id){if(kesVar(t,id))return;const L=unlLv(t,id),f=kesFiy(t,id);if(!unlOk(L)||kesOnk(t==="a"?id:"")||MAG.cash<f)return;MAG.cash-=f;spd(MAG,"arastirma",f);magSave();
+ const nm=t==="m"?MOLS[id].ic+" "+MOLS[id].n:ACDD(id).ic+" "+ACDD(id).n+" akoru";if(t==="m"){LAB.mol[id]={t:Date.now(),n:0,lv:1,buy:f};regMol(id)}else{LAB.akor[id]={t:Date.now(),n:0,lv:1,buy:f};regAkor(id)}labSave();
+ RK.news.unshift({d:MAG.day,t:`🔓 Keşif satın alındı: ${nm} (${tl(f)})`});celebrate({ic:"🔓",who:[PRT("me"),PRT(KD.kim.n)],h:"Yeni keşif!",sub:`${esc(nm)}<br>${tl(f)} ödendi. AR-GE masasında nota listesinin en üstünde.`,btn:"Harika! 🔓"})}
 // keşfedilen akor da formül masasında nota olur: ailesi ve katmanı notalarının çoğunluğundan
 const ACDD=id=>ACD.find(x=>x.id===id),AKEY=id=>"akr_"+id;
 function akorNote(id){const a=ACDD(id),src=a.ks.filter(k=>NB[k]&&!NB[k].mol),av=f=>src.reduce((x,k)=>x+NB[k][f],0)/src.length,most=f=>{const c={};src.forEach(k=>c[NB[k][f]]=(c[NB[k][f]]||0)+1);return Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]};
@@ -1977,7 +1983,7 @@ function dsEditorHtml(d){const e=d.dse,cost=dsCostOf(d.ds);
 // ===== Kadro (4. adım): parfümatör, kimyager (CEO kaldırıldı, CEKO 2026-10-21); yetenekler Lv1–20, deneyim puanıyla artar =====
 const KSK={
  parf:{n:"Parfümatör",sk:[["kalite","Kalite","Ulaşabildiği en yüksek kalite puanı (Lv1 70 · Lv20 100)"],["uyum","Nota uyumu","Koklat tahmininin isabeti, hak sayısı ve yorumları"],["dagilim","Nota dağılımı","Terazideki sezgi bölgesi daralır; yayılıma katkı"],["ozg","Özgünlük","Parfümün özgünlüğüne +10 puana kadar"],["okuma","Formül okuma","Siparişte şirketin gizli istediği 6 notayı çözer: Lv3, 6, 9, 12, 15 ve 20'de birer nota"]]},
- kim:{n:"Kimyager",sk:[["hkal","Hammadde kalitesi","Kalite puanına +5'e kadar (tavanı aşmaz)"],["kal","Kalıcılık","Kalıcılığın %20'lik payı"],["yay","Yayılım","Yayılıma katkı"],["formul","Keşif","Molekül ve akorlar 2 seviyeye kadar erken açılır"],["nad","Nadirlik","Nadirliğin keşif payına katkı"]]},
+ kim:{n:"Kimyager",sk:[["hkal","Hammadde kalitesi","Kalite puanına +5'e kadar (tavanı aşmaz)"],["kal","Kalıcılık","Kalıcılığın %20'lik payı"],["yay","Yayılım","Yayılıma katkı"],["formul","Keşif","Keşifler 2 seviyeye kadar erken açılır, %30'a kadar ucuzlar"],["nad","Nadirlik","Nadirliğin keşif payına katkı"]]},
  ceo:{n:"CEO",sk:[["fire","Fire","Üretimde ziyan olan hammadde azalır"],["iscilik","İşçilik","Şişe başı işçilik gideri azalır"],["nakliye","Nakliye","Şişe başı nakliye gideri azalır"],["alim","Hammadde alımı","Hammaddeyi %15'e kadar ucuza alır"],["vergi","Vergi","Satış tarafı gelince: vergi yükü azalır"],["satis","Satış","Satış tarafı gelince: satış hızı"],["ihracat","İhracat","Satış tarafı gelince: yurt dışı satış"],["koleks","Koleksiyoncu","Satış tarafı gelince: nadir parfüm alıcıları"],["pay","Pay alma","Satış tarafı gelince: pazar payı"],["otel","Otel","Satış tarafı gelince: otel siparişleri"],["moda","Moda merkezi","Satış tarafı gelince: moda tutkunları"],["doga","Doğa tutkunları","Satış tarafı gelince: dağcı ve sörfçü müşteriler"]]}};
 const K_ACTIVE=["fire","iscilik","nakliye","alim"],KNM={parf:["Defne Aras","Kerem Yalın","Ece Soylu","Selim Tunç"],kim:["Deniz Ural","Onur Sezer","Gül Tekin","Barış Erol"],ceo:["Leyla Karaca","Mira Esen","Tolga Sezer","Nazlı Erkan"]};
 function ceoPick(lv){const ks=KSK.ceo.sk.map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,3),o={};ks.forEach(k=>o[k]=lv);return o}
@@ -1994,9 +2000,10 @@ const labTol=()=>2+Math.round(3*kf("kim","formul")),akTol=()=>kf("kim","formul")
 // genel seviye: deneyimle yükselir, her seviye 3 yetenek puanı verir
 if(typeof KD.pts!=="number")KD.pts=Object.values(KD.pts||{}).reduce((a,x)=>a+x,0);if(!KD.lv){KD.lv=1;KD.xp=0}
 const xpNeed=L=>60+30*(L-1),LV_PTS=3,LV_MAX=30;
-function labUnlock(quiet){const yeni=[];Object.keys(MOLS).forEach(id=>{if(!LAB.mol[id]&&unlOk(unlLv("m",id))){LAB.mol[id]={t:Date.now(),n:0,lv:1};regMol(id);yeni.push(MOLS[id].ic+" "+MOLS[id].n)}});
- ACD.forEach(a=>{if(!LAB.akor[a.id]&&unlOk(unlLv("a",a.id))){LAB.akor[a.id]={t:Date.now(),n:0,lv:1};regAkor(a.id);yeni.push(a.ic+" "+a.n+" akoru")}});
- if(!yeni.length)return yeni;labSave();if(!quiet){RK.news.unshift({d:MAG.day,t:`🔓 Yeni keşif açıldı: ${yeni.join(", ")}`});celebrate({ic:"🔓",who:[PRT("me"),PRT(KD.kim.n)],h:yeni.length>1?`${yeni.length} yeni keşif!`:"Yeni keşif!",sub:`${yeni.map(esc).join("<br>")}<br>🌿 Hammadde → 🔐 Keşiflerim'de. AR-GE masasında kullanabilirsin.`,btn:"Harika! 🔓"})}return yeni}
+function labUnlock(quiet){const yeni=[],sat=[];LAB.ntf=LAB.ntf||{};
+ Object.keys(MOLS).forEach(id=>{if(!LAB.mol[id]&&unlOk(unlLv("m",id))&&!LAB.ntf["m"+id]){LAB.ntf["m"+id]=1;sat.push(MOLS[id].ic+" "+MOLS[id].n)}});
+ ACD.forEach(a=>{if(LAB.akor[a.id]||!unlOk(unlLv("a",a.id)))return;if(kesBedava("a",a.id)){LAB.akor[a.id]={t:Date.now(),n:0,lv:1};regAkor(a.id);yeni.push(a.ic+" "+a.n+" akoru")}else if(!LAB.ntf["a"+a.id]){LAB.ntf["a"+a.id]=1;sat.push(a.ic+" "+a.n+" akoru")}});
+ if(!yeni.length&&!sat.length)return yeni;labSave();if(!quiet&&sat.length){RK.news.unshift({d:MAG.day,t:`🔓 Satın alınabilir yeni keşif: ${yeni.concat(sat).join(", ")}`});celebrate({ic:"🔓",who:[PRT("me"),PRT(KD.kim.n)],h:sat.length>1?`${sat.length} keşif satın alınabilir!`:"Yeni keşif satın alınabilir!",sub:`${sat.map(esc).join("<br>")}<br>🌿 Hammadde → 🔐 Keşiflerim'de fiyatıyla birlikte duruyor.`,btn:"Bakacağım 🔓"})}return yeni}
 labUnlock(1);
 function xpGain(n){KD.xp+=n;let up=0;if(KD.lv>=LV_MAX)KD.xp=0;while(KD.lv<LV_MAX&&KD.xp>=xpNeed(KD.lv)){KD.xp-=xpNeed(KD.lv);KD.lv++;KD.pts+=LV_PTS;up++;if(KD.lv>=LV_MAX)KD.xp=0}kdSave();if(up){celebrate({ic:"⬆️",who:[PRT("me")],h:KD.lv>=LV_MAX?`Seviye ${KD.lv}: en yüksek seviye! 🏆`:`Seviye ${KD.lv}!`,sub:`${up*LV_PTS} yetenek puanı kazandın.<br>👥 Kadro sayfasında istediğin yeteneğe ver.`,btn:"Süper! ⬆️"});labUnlock()}return up}
 function kPreset(lv){["parf","kim"].forEach(r=>{for(const k in KD[r].sk)KD[r].sk[k]=lv});KD.pts=0;kdSave()}
@@ -2010,7 +2017,7 @@ function kadroHtml(){const col={parf:"#7b2d1e",kim:"#4f6a2e",ceo:"#2f4a6a"},P=PZ
   h+=`<div class="kcard"><div class="kh kpr">${PRT(r==="parf"?"me":S.n)}<div><b>${esc(S.n)}</b><div class="lbl">${KSK[r].n}${r==="parf"?` · ${P.n}`:""} · ort. Lv${r==="ceo"?Math.round(kAvg("ceo")):Math.round(kAvg(r))}</div></div><span></span></div>`;
   list.forEach(([k,n,d])=>{const v=S.sk[k],idle=r==="ceo"&&!K_ACTIVE.includes(k);
    h+=`<div class="krow" title="${esc(d)}${idle?" · şimdilik etkisiz":""}"><span>${n}${idle?' <span class="mnote">(etkisiz)</span>':""}</span><b class="num" style="min-width:0">Lv${v}</b><button class="pm" data-act="kup" data-r="${r}" data-k="${k}" aria-label="${n} yükselt" ${pts&&v<20?"":"disabled"}>+</button></div>`});
-  h+=`${r==="parf"?`<div class="mnote">Yeni AR-GE’de: sezgi ±${P.zone} · Koklat ${P.hak} hak, ±${P.err} hata · tavan ${P.cap}</div>`:r==="kim"?`<div class="mnote">🔓 Keşifler ${unlErken()} seviye erken açılır</div>`:`<div class="row"><button class="btn ghost" data-act="kceo">Yetenekleri değiştir</button></div>`}</div>`});
+  h+=`${r==="parf"?`<div class="mnote">Yeni AR-GE’de: sezgi ±${P.zone} · Koklat ${P.hak} hak, ±${P.err} hata · tavan ${P.cap}</div>`:r==="kim"?`<div class="mnote">🔓 Keşifler ${unlErken()} seviye erken açılır, %${Math.round(kesInd()*100)} ucuz</div>`:`<div class="row"><button class="btn ghost" data-act="kceo">Yetenekleri değiştir</button></div>`}</div>`});
  return h+`</div></div>`}
 
 // ===== Satış tarafı 5a: kasa, üretim, depo kartı =====
@@ -2175,21 +2182,24 @@ function hmCard(k){const o=mktOf(k),n=NB[k],D=HMD[k]||["","FR","",n.price],cc=hm
 // hammadde türü: hazır akor (doğadan yağı çıkmayan, karışımla kurulan) · sentetik molekül (laboratuvarda üretilen) · doğal
 const hmTip=k=>{if(NB[k].mol)return "lab";const m=(((HMD[k]||[])[5]||"").split("|")[1]||"");return /^Akor/.test(m)?"akor":/^(Sentetik|Biyoteknoloji)/.test(m)?"mol":"dogal"};
 // 🔐 Keşiflerim: laboratuvarda bulduğun moleküller ve akorlar (satın alınmaz, formül masasında nota olur)
-function kesifHtml(){const N=k=>NB[k]?NB[k].tr:(MOLS[k]?MOLS[k].n:k),ks=Object.keys(NB).filter(k=>hmTip(k)==="lab");
- const nx=Object.keys(MOLS).filter(id=>!LAB.mol[id]).map(id=>({n:MOLS[id].ic+" "+MOLS[id].n,L:unlLv("m",id)})).concat(ACD.filter(a=>!LAB.akor[a.id]).map(a=>({n:a.ic+" "+a.n+" akoru",L:unlLv("a",a.id)}))).map(x=>({n:x.n,L:Math.max(2,x.L-unlErken())}));
- const nL=nx.length?Math.min(...nx.map(x=>x.L)):0,sira=nx.length?`<div class="mnote">🔓 Seviye ${nL} olunca açılacak: <b>${nx.filter(x=>x.L===nL).map(x=>esc(x.n)).join(", ")}</b>${nx.length>nx.filter(x=>x.L===nL).length?` · sonra ${nx.length-nx.filter(x=>x.L===nL).length} keşif daha`:""} (şu an seviye ${KD.lv})</div>`:`<div class="mnote">🎉 Bütün molekül ve akorlar açıldı.</div>`;
- if(!ks.length)return sira;
- const card=k=>{const n=NB[k],a=n.akr?ACDD(n.akr):null,m=a?null:MOLS[k],ic=a?a.ic:m?m.ic:"🧪";
-  const tarif=a?(a.mol?`molekül (${a.mol.map(N).join(" ya da ")}) + `:"")+a.ks.filter(x=>NB[x]).map(N).join(" · "):m?m.slots.map(sl=>sl.map(N).join("/")).join(" + "):"";
-  const st=a?LAB.akor[a.id]:LAB.mol[k];
-  return `<div class="card"><div class="spread"><b>${ic} ${esc(n.tr)}</b><span class="encTag" style="background:${a?"var(--p4)":"var(--p5)"};border-radius:99px;padding:0 8px;font-size:12.5px">${a?"🎼 akor":"🧪 molekül"}</span></div>
+function kesifHtml(){const N=k=>NB[k]?NB[k].tr:(MOLS[k]?MOLS[k].n:k);
+ const card=(t,id)=>{const a=t==="a"?ACDD(id):null,m=a?null:MOLS[id],k=a?AKEY(id):id,st=a?LAB.akor[id]:LAB.mol[id],ic=a?a.ic:m.ic,nm=a?a.n+" akoru":m.n,L=unlLv(t,id);
+  const tag=`<span class="encTag" style="background:${a?"var(--p4)":"var(--p5)"};border-radius:99px;padding:0 8px;font-size:12.5px">${a?"🎼 akor":"🧪 molekül"}</span>`;
+  if(st&&NB[k]){const n=NB[k],tarif=a?(a.mol?`molekül (${a.mol.map(N).join(" ya da ")}) + `:"")+a.ks.filter(x=>NB[x]).map(N).join(" · "):m.slots.map(sl=>sl.map(N).join("/")).join(" + ");
+   return `<div class="card kesc"><div class="spread"><b>${ic} ${esc(n.tr)}</b>${tag}</div>
   <div class="mu">${esc(n.fam)} · ${LNL[n.l]} nota · kalıcılık ${n.kal} · yayılım ${n.yay} · 10 ml ${tl(n.price)}</div>
-  <div><b>Tarif:</b> ${esc(tarif)}</div>${m?`<div class="mu">${esc(m.his)}</div>`:a?`<div class="mu">${esc(a.why)}</div>`:""}
-  <div class="lbl">${st&&st.n?`${st.n}. denemede bulundu`:"açıldı"}${a&&st&&st.used?` · ilk kullanım: ${esc(st.used)}`:a?" · henüz kullanılmadı (ilk kullanım özgünlüğe +20)":""}</div></div>`};
- const mol=ks.filter(k=>!NB[k].akr),ak=ks.filter(k=>NB[k].akr);
- return `<div class="mnote">Bunlar satın alınmaz; seviye atladıkça açılan laboratuvar kokuları. 🧬 AR-GE formül masasında "🧪 Laboratuvar kokularım" arasında seçilir, nadirliği artırır.</div>`+sira+
-  (mol.length?`<div class="layhd"><b>🧪 Moleküllerim</b> <span class="mu">(${mol.length}/${Object.keys(MOLS).length})</span></div><div class="hgrid">${mol.map(card).join("")}</div>`:"")+
-  (ak.length?`<div class="layhd"><b>🎼 Akorlarım</b> <span class="mu">(${ak.length}/${ACD.length})</span></div><div class="hgrid">${ak.map(card).join("")}</div>`:"")}
+  <div><b>Tarif:</b> ${esc(tarif)}</div>${m?`<div class="mu">${esc(m.his)}</div>`:`<div class="mu">${esc(a.why)}</div>`}
+  <div class="kesal on">✅ ${st.buy?`${tl(st.buy)} ile satın alındı`:"açık"}${a?(st.used?` · ilk kullanım: ${esc(st.used)}`:" · henüz kullanılmadı (ilk kullanım özgünlüğe +20)"):""}</div></div>`}
+  const f=kesFiy(t,id),lvOk=unlOk(L),onk=a?kesOnk(id):null,para=MAG.cash>=f;
+  const btn=!lvOk?`<button class="btn ghost" disabled>🔒 Seviye ${Math.max(2,L-unlErken())} olunca açılır</button>`:onk?`<button class="btn ghost" disabled>Önce ${esc(onk.map(N).join(" ya da "))} gerekli</button>`:para?`<button class="btn" data-act="kesal" data-t="${t}" data-v="${id}">🔓 Satın al · ${tl(f)}</button>`:`<button class="btn ghost" disabled>💰 Para yetmiyor · ${tl(f)}</button>`;
+  return `<div class="card kesc kslk${lvOk&&!onk?" hazir":""}"><div class="spread"><b>${lvOk?"🔓":"🔒"} ${ic} ${esc(nm)}</b>${tag}</div>
+  <div class="kesrow"><span>📈 Seviye <b>${Math.max(1,L-unlErken())}</b></span><span>💰 <b>${tl(f)}</b></span></div>
+  <div class="mu">${esc(a?a.why:m.his)}</div><div class="mu">🔐 Tarif satın alınca görünür.</div>${btn}</div>`};
+ const mo=Object.keys(MOLS).sort((x,y)=>unlLv("m",x)-unlLv("m",y)),ak=ACD.map(a=>a.id).sort((x,y)=>unlLv("a",x)-unlLv("a",y));
+ const nM=mo.filter(id=>LAB.mol[id]).length,nA=ak.filter(id=>LAB.akor[id]).length;
+ return `<div class="mnote">Seviye atladıkça yeni keşifler <b>satın alınabilir</b> olur; parayla açarsın. İlk 5 akor bedava. Açtığın keşif AR-GE'de nota listesinin en üstünde durur, nadirliği artırır. Kimyagerin Keşif yeteneği fiyatı %${Math.round(kesInd()*100)} düşürüyor (en çok %30). Şu an seviye ${KD.lv}, kasa ${tl(MAG.cash)}.</div>`+
+  `<div class="layhd"><b>🧪 Moleküller</b> <span class="mu">(${nM}/${mo.length} açık)</span></div><div class="hgrid g3">${mo.map(id=>card("m",id)).join("")}</div>`+
+  `<div class="layhd"><b>🎼 Akorlar</b> <span class="mu">(${nA}/${ak.length} açık)</span></div><div class="hgrid g3">${ak.map(id=>card("a",id)).join("")}</div>`}
 function hmHtml(){const f=["dogal","akor","mol","kesif","all"].includes(UI.hmf)?UI.hmf:"all",q=(UI.hmq0||"").trim().toLocaleLowerCase("tr");
  const used=new Set(Object.keys(MAG.hm||{}).filter(k=>MAG.hm[k].ml>0).concat((MAG.hyol||[]).map(y=>y.k)));
  const hfa=UI.hmFam||"",hla=UI.hmLay||"",ok2=k=>(!hfa||NB[k].fam===hfa)&&(!hla||(NB[k].l||"m")===hla);
@@ -2198,7 +2208,7 @@ function hmHtml(){const f=["dogal","akor","mol","kesif","all"].includes(UI.hmf)?
  const news=(RK.news||[]).filter(x=>/Borsada|depoya geldi/.test(x.t)).slice(0,4);
  let h=`<div class="sheet"><div class="spread"><h2>🌿 Hammadde Tedarikçileri</h2><span class="row" style="gap:8px"><span class="mu">alıcı: ${esc(MAG.co)}</span><span class="lbl">Kasa</span><b>${tl(MAG.cash)}</b></span></div>
  <div class="card"><b>📰 Piyasa Haberleri</b> <span class="mu">— fiyatlar her gün oynar · trend ailesi: ${trendFam()}</span>${news.length?news.map(x=>`<div class="mu">Gün ${x.d} · ${esc(x.t)}</div>`).join(""):`<div class="mu">Şu an etkin haber yok — fiyatlar listede.</div>`}</div>
- <div class="row">${[["dogal",`🌱 Doğal (${Object.keys(NB).filter(k=>!NB[k].mol&&orgTip(k)==="dogal").length})`],["akor",`🎼 Hazır Akorlar (${Object.keys(NB).filter(k=>hmTip(k)==="akor").length})`],["mol",`🧪 Sentetik Moleküller (${Object.keys(NB).filter(k=>hmTip(k)==="mol").length})`],["kesif",`🔐 Keşiflerim (${Object.keys(NB).filter(k=>hmTip(k)==="lab").length})`],["all",`Tümü (${Object.keys(NB).filter(k=>!NB[k].mol).length})`]].map(([v,n])=>`<button class="btn ghost" data-act="hmf" data-v="${v}" aria-pressed="${f===v&&!q}">${n}</button>`).join("")}</div>
+ <div class="row">${[["dogal",`🌱 Doğal (${Object.keys(NB).filter(k=>!NB[k].mol&&orgTip(k)==="dogal").length})`],["akor",`🎼 Hazır Akorlar (${Object.keys(NB).filter(k=>hmTip(k)==="akor").length})`],["mol",`🧪 Sentetik Moleküller (${Object.keys(NB).filter(k=>hmTip(k)==="mol").length})`],["kesif",`🔐 Keşiflerim (${Object.keys(NB).filter(k=>hmTip(k)==="lab").length}/${Object.keys(MOLS).length+ACD.length})`],["all",`Tümü (${Object.keys(NB).filter(k=>!NB[k].mol).length})`]].map(([v,n])=>`<button class="btn ghost" data-act="hmf" data-v="${v}" aria-pressed="${f===v&&!q}">${n}</button>`).join("")}</div>
  <div class="row hmflt"><input type="search" data-hms="1" placeholder="🔍 Ara: hammadde, ülke, tedarikçi…" value="${esc(UI.hmq0||"")}" style="max-width:360px"><select data-hsel="hmfam" aria-label="Koku ailesi"><option value="">👃 Tüm aileler</option>${Object.keys(FAM).sort((a,b)=>a.localeCompare(b,"tr")).map(f=>`<option value="${f}" ${hfa===f?"selected":""}>${f} (${Object.keys(NB).filter(k=>!NB[k].mol&&NB[k].fam===f&&(!hla||NB[k].l===hla)).length})</option>`).join("")}</select><select data-hsel="hmlay" aria-label="Katman"><option value="">🧪 Tüm katmanlar</option>${LAY.map(L=>`<option value="${L}" ${hla===L?"selected":""}>${LN[L]} notalar</option>`).join("")}</select>${hfa||hla?`<button class="btn ghost" data-act="hmclr">Filtreyi temizle</button>`:""}</div>
  ${UI.hmMsg?`<div class="mnote">${esc(UI.hmMsg)}</div>`:""}`;
  if(f==="kesif"&&!q)return h+kesifHtml()+`</div>`;
@@ -2943,6 +2953,7 @@ if(a==="sisefix"){fixStart(b.dataset.c);render();return}
  if(a==="lab"){labTry();render();return}
  if(a==="akr"){akorTry();render();return}
  if(a==="labreset"){Object.keys(NB).filter(k=>NB[k].mol).forEach(k=>{const l=NB[k].l;delete NB[k];byL[l]=byL[l].filter(x=>x!==k)});UI.akr.res=null;UI.akr.tries=0;LAB={mol:{},akor:{}};labSave();UI.lab.res=null;UI.lab.tries=0;render();return}
+ if(a==="kesal"){kesAl(b.dataset.t,b.dataset.v);render();return}
  if(a==="dssw"){const d=dsT();if(d){d.ds.c=b.dataset.v;dsRefresh(d)}render();return}
  if(a==="dsrand"){const d=dsT();if(d){d.ds=dsAuto(d.id+"|"+Math.random(),dsFam(d),d.tier,"pazar");dsRefresh(d)}render();return}
  if(a==="kup"){const r=b.dataset.r,k=b.dataset.k,t0=kTier();if(KD.pts>0&&KD[r].sk[k]<20){KD[r].sk[k]++;KD.pts--;kdSave();labUnlock()}if(kTier()>t0)celebrate({ic:"🎖️",who:[PRT("me")],h:`Rütbe atladın: ${LV[kTier()].n} Parfümatör!`,sub:`Artık daha yüksek kalite isimlerine ulaşabilir, daha zor formüller kurabilirsin.`,clip:`${ME_NM} artık bir ${LV[kTier()].n}`});render();return}
