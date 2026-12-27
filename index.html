@@ -741,6 +741,10 @@ function pfMake(by,fam){const P=PFR.find(x=>x[0]===by),Y=pfYetOf(by),q=Math.min(
  const keys=[...set],c={};keys.forEach(k=>c[NB[k].fam]=(c[NB[k].fam]||0)+1);const fams=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([f,v])=>[f,Math.round(v/n*100)]);
  const av=f=>keys.reduce((a,k)=>a+NB[k][f],0)/n,conc=pickA(["EDT","EDP","EDP","Extrait"]),tier=Math.min(7,Math.max(2,Math.round((q-25)/9)));
  const o={id:"f"+Date.now().toString(36)+rnd(99999),name:pickA(PN1)+" "+pickA(PN2),by,fam:fams[0][0],fams,q,tier,conc,keys,kal:Math.min(100,Math.round(av("kal")*10*CONC_KAL[conc]*.8*(1+(Y.kimya-1)*.03))),yay:Math.min(100,Math.round(av("yay")*10*CONC_YAY[conc]*.8*(1+(Y.kimya-1)*.03))),nad:Math.round((av("rar")-1)/7*60),ozg:Math.min(95,rr(40,72)+(Y.burun-1)),org:orgPct(keys.map(k=>({k,p:1}))),unit:Math.round(av("price")*CONC[conc]/10+(2000-CONC[conc]*20)/20*.5+95),day:MAG.day,dss:Math.min(95,rr(45,82)+(Y.sise-1)*3),dsc:rnd(3),sy:syOf(keys.map(k=>({k,p:1})),conc).v,gen:Math.random()<.75?famGen(fams[0][0]):"Unisex",sez:sezOf(seaOfKeys(keys)),dsk:rr(30,220),rg:Math.random()<.3?pickA(Object.keys(BOLGE)):null};o.gp=gpOf(o);o.tier=tierOf(o.gp,2,false,o.nad);return o}
+// p166 (CEKO): 2. yıldan sonra rakipler ara sıra usta işi parfüm çıkarır: Efsane (360+), İmza (720+), Taç (1080+, çok nadir)
+const PF_USTA_P=.15;
+function pfUsta(f){if(MAG.day<360||Math.random()>=PF_USTA_P)return f;f.q=Math.max(f.q,rr(86,95));f.kal=Math.max(f.kal,rr(65,85));f.yay=Math.max(f.yay,rr(60,80));f.nad=Math.max(f.nad,rr(45,62));f.ozg=Math.max(f.ozg,rr(70,90));f.gp=Math.max(gpOf(f),rr(75,82));
+ let sig=MAG.day>=720&&Math.random()<.35;if(sig&&MAG.day>=1080&&Math.random()<.3){f.nad=Math.max(60,f.nad);f.gp=Math.max(f.gp,rr(85,90))}f.gp=Math.min(98,f.gp);f.tier=tierOf(f.gp,2,sig,f.nad);f.usta=1;return f}
 // senin bitirdiğin formül
 const pfFromDone=d=>({gp:gpD(d),sy:d.p.sy!=null?d.p.sy:syOf(d.notes,d.conc).v,gen:d.gen||famGen(d.tgt.f1),sez:sezOf(d.p.sea),id:d.id,name:d.name,by:"me",fam:d.tgt.f1,fams:d.fams,q:d.q,tier:d.tier,conc:d.conc,keys:d.notes.map(x=>x.k),kal:d.p.kal,yay:d.p.yay,nad:d.p.nad,ozg:d.p.ozg,org:orgD(d),unit:Math.round(d.c.top),day:d.rd0,dss:d.dse?d.dse.s:null,dsc:d.dse?d.dse.bc:null,dsk:d.ds?dsCostOf(d.ds):null,ds:d.ds?Object.assign({},d.ds):null});
 // şirketin puanı 0–10: kendi kartına göre
@@ -811,11 +815,11 @@ function evDay(news){const E=EV();
   if(Math.random()<.002){const ms=Object.keys(MOLS).filter(k=>!LAB.mol[k]);if(ms.length){const m=MOLS[pickA(ms)];gzAdd({tp:"mo",h:`${PF_IN[p[0]]} laboratuvarında yeni molekül: ${m.n}`,b:`Kulislerde “${m.tease}” diye anlatılıyor. ${LN[m.l]} notalarda kullanılan bir ${m.fam.toLowerCase()} molekülü; seviye atladıkça senin laboratuvarında da açılır.`})}}
   if(MAG.day<P.inv)return;P.inv=MAG.day+rr(50,90);
   // rakip: kendi ailesi, ya da en uzun süredir parfüm almayan şirketin ailesi; alıcı en iyi puanlılar arasından, rafında az parfümatör işi olan öne geçer
-  const hun=SIR.slice().sort((a,b)=>(E.cos[a[0]].lastBuy||0)-(E.cos[b[0]].lastBuy||0))[0],r0=Math.random(),f=pfMake(p[0],r0<.4?p[3]:r0<.75?hun[2]:pickA(SIR)[2]),all=SIR.map(r=>{const q=sirPuan(r[0],f);return{c:r[0],s:q.s,why:q.why}}),rows=all.filter(x=>x.s>=5);
+  const hun=SIR.slice().sort((a,b)=>(E.cos[a[0]].lastBuy||0)-(E.cos[b[0]].lastBuy||0))[0],r0=Math.random(),f=pfUsta(pfMake(p[0],r0<.4?p[3]:r0<.75?hun[2]:pickA(SIR)[2])),all=SIR.map(r=>{const q=sirPuan(r[0],f);return{c:r[0],s:q.s,why:q.why}}),rows=all.filter(x=>x.s>=5);
   let best=null;if(rows.length){const w=rows.map(x=>Math.pow(x.s-4,2)/(1+E.cos[x.c].items.filter(it=>it.by!=="ev").length*.5)),tw=w.reduce((a,x)=>a+x,0);let u=Math.random()*tw;best=rows.find((x,i)=>(u-=w[i])<=0)||rows[0]}
   if(!best)P.inv=MAG.day+rr(20,35);
   if(best&&best.s>=5){const of=teklif(best.c,f,best.s),pat=!!of.patent&&Math.random()<.5;dealDo(best.c,f,pat?{t:"patent",pay:of.patent}:{t:"telif",r:of.telif,pay:of.ilk||0},best.s);P.n++;P.gelir+=pat?of.patent:(of.ilk||0);P.g=P.g||{ozel:0,patent:0,ilk:0,telif:0};if(pat)P.g.patent+=of.patent;else P.g.ilk+=(of.ilk||0);
-   news.push(`🧪 ${p[1]}, ${SIRD(best.c).n} ile anlaştı: ${f.name} (puan ${fmtP(best.s)})`);gzCik(p,f,best,all)}
+   news.push(`🧪 ${p[1]}, ${SIRD(best.c).n} ile anlaştı: ${f.name} (puan ${fmtP(best.s)})`);if(f.usta)news.push(`🌟 ${p[1]} bir ${TIERS[f.tier]} parfüm çıkardı: ${f.name} (genel puan ${f.gp}). Rafta artık tek usta sen değilsin!`);gzCik(p,f,best,all)}
   else news.push(`🧪 ${p[1]} yeni formülünü kimseye satamadı`)})}
 // formül bitince değişmez (CEKO 2026-10-22): şirket ya alır, ya almaz, ya da "alırım ama şişeyi düzelt" der (tek hak)
 const SISE_NEG=/şişe.*(zayıf|ucuz|aşıyor|sade|lüks)|^Şişe .*en az/;
@@ -1211,7 +1215,7 @@ function rehberHtml(){const sec=(t,b)=>`<details><summary>${t}</summary><div cla
   ["🌫️ Siyaj","Siyaj dengesi genel puanın %10'u; şirket ve ülke tercihi","Güçlü ve alt notalar artırır; güçlü notalar yarıyı geçmesin"],
   ["📅 Mevsim / 🚻 Cinsiyet","Sipariş ve şirket uyumu","Mevsim terazisi; ana aile"],
   ["🏅 Genel puan","Şirket puanını ve ücreti belirler; tavan 98","Yukarıdaki özelliklerin ağırlıklı toplamı"],
-  ["🏷️ Kalite ismi","Parfümün unvanı","Genel puan 45 Standart, 55 Büyüleyici, 65 Nadir, 75 Efsane. Acemi en çok Büyüleyici, Kalfa Nadir, Usta Efsane yapabilir. İmza ve Taç için Usta + akor gerekir"],
+  ["🏷️ Kalite ismi","Parfümün unvanı","Genel puan 45 Standart, 55 Büyüleyici, 65 Nadir, 75 Efsane. Acemi en çok Büyüleyici, Kalfa Nadir, Usta Efsane yapabilir. İmza ve Taç için Usta + akor gerekir. 2. yıldan sonra rakipler de ara sıra Efsane, 3. yıldan sonra İmza, 4. yıldan sonra nadiren Taç çıkarır"],
   ["🌟 Şöhret","Satışı artırır; En Ünlü yarışı","Satıldıkça artar; tavanı satıldığı ülke sayısına bağlı (Şöhret başlığına bak)"],
   ["💰 Birim maliyet","Şirketin bütçesine uymalı","Ucuz notalar ve uygun şişe düşürür"],
   ["🌍 Tanındığı ülkeler","Satış ve teklifleri artırır","Parfümün satıldığı her ülke listeye eklenir"]])}`));
