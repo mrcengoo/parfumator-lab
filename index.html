@@ -416,6 +416,7 @@ details.nasil{margin:8px 0 4px;border:1.5px solid #3b2a22;border-radius:10px;pad
 img.navic{width:1.55em;height:1.55em;vertical-align:-.42em;border-radius:22%;margin-right:2px}
 .pbot{display:inline-flex;flex-direction:column;align-items:center;gap:5px;line-height:1}.pbot img{height:118px;width:auto;display:block}
 .vfl .pbot img{height:112px}.lbar{display:flex;width:84px;height:14px;border:1.5px solid #3b2a22;border-radius:7px;overflow:hidden;font:700 10px var(--fu,monospace);color:#241914}.lbar span{display:flex;align-items:center;justify-content:center;border-left:1px solid #3b2a22}.lbar span:first-child{border-left:0}
+.pbds svg{height:170px;width:auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -1417,8 +1418,9 @@ const FL_BODY={erlen:"M90 40 L130 40 L130 118 L196 262 C204 280 194 292 176 292 
  silindir:"M92 40 L128 40 L128 54 C150 56 166 62 166 76 L166 280 C166 288 160 292 152 292 L68 292 C60 292 54 288 54 280 L54 76 C54 62 70 56 92 54 Z"},
  FL_TOP={erlen:156,balon:146,beher:96,olcu:166,eczane:108,armut:124,silindir:88},FLK=Object.keys(FL_BODY),flKind=id=>FLK[hashS(id+"|k")%FLK.length];
 // p148 (CEKO 2026-12-27): AI Studio şişe resimleri; katman payları şişenin altında renkli şerit
-function flask(name,fam,pt,pm,pb,seed,kind){if(IMG.sise&&IMG.sise.length){const im=IMG.sise[hashS(seed+"|bt")%IMG.sise.length],seg=(v,c)=>v>0?`<span style="flex:${v};background:${c[0]};border-color:${c[1]}">${v>=12?v:""}</span>`:"";
-  return `<span class="pbot"><img src="${im}" alt=""><span class="lbar">${seg(pt,LCOL.t)}${seg(pm,LCOL.m)}${seg(pb,LCOL.b)}</span></span>`}
+const lbarH=(pt,pm,pb)=>{const seg=(v,c)=>v>0?`<span style="flex:${v};background:${c[0]};border-color:${c[1]}">${v>=12?v:""}</span>`:"";return `<span class="lbar">${seg(pt,LCOL.t)}${seg(pm,LCOL.m)}${seg(pb,LCOL.b)}</span>`};
+function flask(name,fam,pt,pm,pb,seed,kind){if(IMG.sise&&IMG.sise.length){const im=IMG.sise[hashS(seed+"|bt")%IMG.sise.length];
+  return `<span class="pbot"><img src="${im}" alt="">${lbarH(pt,pm,pb)}</span>`}
  return flaskSvg(name,fam,pt,pm,pb,seed,kind)}
 function flaskSvg(name,fam,pt,pm,pb,seed,kind){const id="fl"+(++FL_ID),c=flAge(GLASS[fam]||"#a8703c"),INK="#2b1d0e",PAPER="#f3ead2";
  let sd=hashS(seed+"|fl");const rnd=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296},HW="'Caveat','Segoe Print','Bradley Hand',cursive";
@@ -1449,7 +1451,7 @@ function flaskSvg(name,fam,pt,pm,pb,seed,kind){const id="fl"+(++FL_ID),c=flAge(G
 const numsHtml=a=>`<div class="nums">${a.map(([n,v])=>`<span><i>${n}</i><b>${v}</b></span>`).join("")}</div>`;
 function meter(lbl,v,sub){return `<div class="mt"><div class="spread"><span>${lbl}</span><b class="num" style="min-width:0">${v}</b></div><div class="mbar"><i style="width:${v}%"></i></div>${sub?`<div class="mnote">${sub}</div>`:""}</div>`}
 function cardHtml(d){const P=d.p,C=d.c,s=d.s,fs=d.fams,mainF=d.tgt.f1||"Odunsu",pt=Math.round(s.P[0]),pm=Math.round(s.P[1]),pb=100-pt-pm,seaMax=Math.max(...P.sea);
- const front=`<div class="cf"><div class="cflask">${flask(d.name,mainF,pt,pm,pb,d.id,flKind(d.id))}</div><div class="cinfo">
+ const front=`<div class="cf"><div class="cflask">${d.ds?`<span class="pbot pbds">${dsSvg(d.ds,d.name,MAG.co,170,"pc"+d.id)}${lbarH(pt,pm,pb)}</span>`:flask(d.name,mainF,pt,pm,pb,d.id,flKind(d.id))}</div><div class="cinfo">
   <div class="lbl">Üretim kartı · ${esc(d.conc)} · %${CONC[d.conc]} esans</div><h2 class="cname">${esc(d.name)}</h2>
   <div class="spread"><span class="tier">${TIERS[d.tier]}</span><span class="row" style="gap:6px;align-items:baseline"><span class="lbl">kalite puanı</span><span class="big">${d.q}</span></span></div>
   <div class="muted">${esc(d.tgt.lab)} · Parfümatör: <b>${esc(d.pf||"—")}</b> (${LV[d.lv].n})</div><div style="margin:4px 0"><b>🏅 Genel puan ${gpD(d)}</b> <span class="mnote">${tierLock(d)}</span></div>${specialHtml(d)}
