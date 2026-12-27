@@ -498,6 +498,7 @@ svg.kic{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;st
 @media (max-width:800px){.ntiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ntile{flex-direction:column;align-items:stretch;padding:6px;gap:4px;text-align:center}.ntile .mu{display:none}.ntic{width:36px;height:36px;font-size:20px;align-self:center}.ntv{font-size:16px}.ntile .btn.sm{align-self:center;font-size:12px}.ntl{font-size:10.5px}}
 
 #pname.nmyok{border:2px solid #d04545;background:#FFF5F5}
+.ntop{grid-template-columns:minmax(0,1fr)!important}
 </style>
 </head>
 <body>
@@ -2966,7 +2967,7 @@ function render(){const ap=document.getElementById("app"),tb=UI.tab,keep=ap&&UI.
   keep.x.forEach(([c,i,v])=>{const e=c&&ap.getElementsByClassName(c.split(" ")[0])[i];if(e)e.scrollLeft=v})}}
 function renderMain(){if(["uretim","depo","magaza"].includes(UI.tab))UI.tab="genel";drawNav();if(UI.tab!=="masa"){document.getElementById("app").innerHTML=(UI.tab==="genel"?genelYeni():UI.tab==="gazete"?gazeteHtml():UI.tab==="yarisma"?yarismaHtml():UI.tab==="rehber"?rehberHtml():UI.tab==="kadro"?kadroHtml():UI.tab==="sirket"?sirketHtml():UI.tab==="mtip"?mtipHtml():UI.tab==="finans"?finansHtml():UI.tab==="formul"?formulHtml():UI.tab==="kilit"?kilitHtml():UI.tab==="piyasa"?piyasaHtml():UI.tab==="musteri"?musteriPage():UI.tab==="magaza"?magazaHtml():UI.tab==="uretim"?uretimHtml():UI.tab==="hammadde"?hmHtml():depoHtml());return}
  const app=document.getElementById("app"),tg=target(),T=tg.T,ok=complete(),drops=CONC[G.conc]*20,fs=famShares(),ft=fs.reduce((a,x)=>a+x[1],0)||1;
- let h=tabsHtml()+`<div class="ntop">`+brSumHtml()+revMini()+`</div>`+(UI.brOpen&&UI.brDet?`<div class="brw open">`+briefHtml()+`</div>`:"")+`<div class="sheet argetop"><div class="spread"><div class="row lvrow"><span class="lbl">Parfümatör</span><b>${esc(KD.parf.n)}</b></div>
+ let h=tabsHtml()+`<div class="ntop">`+brSumHtml()+`</div>`+(UI.brOpen&&UI.brDet?`<div class="brw open">`+briefHtml()+`</div>`:"")+`<div class="sheet argetop"><div class="spread"><div class="row lvrow"><span class="lbl">Parfümatör</span><b>${esc(KD.parf.n)}</b></div>
  </div>
  <div class="ntiles">${kalipTile()}${sezScale()}${orgScale()}</div></div>`;
  h+=`<div class="cols"><div class="sheet"><div class="spread"><h2>Formül</h2><span class="lbl">esansın %100'ü</span></div>
