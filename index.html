@@ -513,6 +513,7 @@ svg.kic{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;st
 .nkb{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid #3b2a22;border-radius:10px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;background:#fff;opacity:.5;filter:grayscale(.6)}
 .nkb:hover:not([disabled]){opacity:.8}.nkb[disabled]{cursor:default}.nkb.on{opacity:1;filter:none;background:#FFF6E8;border:2px solid #3b2a22;box-shadow:0 2px 0 #3b2a22}.nkimg{width:40px;height:40px}.nkb b{font-size:13px}.nkn{font-size:11.5px;color:#5a4a40;line-height:1.2}
 .ntile.nkal .nsz3{margin-top:6px}@media (max-width:800px){.ntile.nkal{grid-column:1/-1;order:-2}}
+#nav.navmin .topnav{display:none}
 </style>
 </head>
 <body>
@@ -3166,6 +3167,13 @@ function genelYeni(){const E=EV(),R=revMt(),b=brOf(),W=worldOf("me"),mine=SIR.fl
 function dunyaMini(){const W=worldOf("me");return `<div class="sheet ndun"><div class="spread"><h2>🌍 Dünya Şöhreti</h2><span class="lbl">${W.length} / ${ULKE.length} ülke</span></div><div class="mu">Parfümün satıldığı şirketin ülkelerinde tanınırsın.</div>
  <div class="ndfl">${W.length?W.map(u=>ulFl(u)).join(""):`<span class="mu">Henüz hiçbir ülkede tanınmıyorsun.</span>`}</div><div class="mu">${PFR.slice(1).map(p=>`${esc(p[1])}: ${worldOf(p[0]).length}`).join(" · ")} ülke</div></div>`}
 
+
+// p182: aşağı kaydırınca üstteki sayfa menüsü gizlenir, yukarı kaydırınca geri gelir (şerit kalır)
+(function(){let ly=scrollY,busy=false;const nv=document.getElementById("nav");
+ addEventListener("scroll",()=>{if(busy)return;const y=scrollY,on=nv.classList.contains("navmin");let w=null;
+  if(!on&&y>220&&y>ly+4)w=true;else if(on&&(y<ly-30||y<60))w=false;
+  if(w!==null){nv.style.marginBottom="";const h=nv.offsetHeight;nv.classList.toggle("navmin",w);if(w)nv.style.marginBottom=`calc(14px + ${h-nv.offsetHeight}px)`;ly=y;return}
+  if(on?y>ly:y<ly)ly=y;else if(Math.abs(y-ly)>4)ly=y;},{passive:true})})();
 </script>
 
 </body>
