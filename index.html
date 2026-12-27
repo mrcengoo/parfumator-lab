@@ -500,6 +500,12 @@ svg.kic{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;st
 #pname.nmyok{border:2px solid #d04545;background:#FFF5F5}
 .ntop{grid-template-columns:minmax(0,1fr)!important}
 .nsic{width:64px;height:64px;background:none;border:none}.nsic .sezi{width:64px;height:64px}.sezm{width:20px;height:20px;vertical-align:-4px}.sezt{width:40px;height:40px}.nszh{color:#b00}
+.nsez .ntb{gap:4px}.nsz3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.nszb{position:relative;border:1px solid #3b2a22;border-radius:10px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;background:#fff;filter:grayscale(.6)}
+.nszb.on{filter:none;background:#FFF6E8;border-width:2px;box-shadow:0 2px 0 #3b2a22}.nszb b{font-size:12px;white-space:nowrap}.nszi{width:40px;height:40px}.nszp{font:700 15px var(--fu)}
+.nszb.want{outline:2px dashed #3b2a22;outline-offset:2px}
+.nszw{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #3b2a22;border-radius:999px;font:700 10px var(--fu);padding:0 5px;white-space:nowrap}
+@media (max-width:800px){.ntile.nsez{grid-column:1/-1;order:-1}}
 </style>
 </head>
 <body>
@@ -3095,8 +3101,9 @@ const ntB=()=>G.brief&&brOf()&&brOf().id===G.brief?brOf():null;
 const ntOk=v=>v==null?"":`<span class="nok ${v?"y":"n"}">${v?"✓":"✗"}</span>`;
 function kalipTile(){return `<div class="ntile"><div class="ntic nsic"><img class="sezi" src="${IMG.arge.kalip}" alt=""></div><div class="ntb"><span class="ntl">Kalıp</span><b class="ntv">${G.pat.join(" / ")}</b><span class="mu">${patBoy()[0]} · ${patSum()} nota · tavan ${G.P.cap+patBoy()[1]}</span><button class="btn ghost sm" data-act="pull" ${G.lock?"disabled":""}>🎲 Yeni kalıp ×${Math.pow(2,G.pulls)}</button></div></div>`}
 const sezImg=(z,c)=>IMG.sez&&IMG.sez[z]?`<img class="${c||"sezi"}" src="${IMG.sez[z]}" alt="">`:(SEZ_IC[z]||"");
-sezScale=function(){const {z}=curSez(),b=ntB(),w=b?brSez(b):null;
- return `<div class="ntile nsez"><div class="ntic nsic">${z?sezImg(z):"🍂"}</div><div class="ntb"><span class="ntl">Mevsim ${w&&z?ntOk(z===w):""}</span><b class="ntv">${z||"—"}</b>${w?`<span class="mu">sipariş: ${sezImg(w,"sezm")} ${w}</span>`:""}${w&&z&&z!==w?`<span class="mu nszh">${w==="Yazlık"?"☀️ notaları artır, ❄️ olanları azalt":w==="Kışlık"?"❄️ notaları artır, ☀️ olanları azalt":"☀️ ve ❄️ notaları dengele"}</span>`:""}</div></div>`}
+function sezPct(){const N=allNotes();if(!N.length)return null;const W=N.reduce((a,x)=>a+x.p,0)||1,sea=[1,2,3,4].map(i=>N.reduce((a,x)=>a+NB[x.k]["s"+i]*x.p,0)/W),dv=(sea[0]+sea[1])-(sea[2]+sea[3]),w=[Math.max(0,-dv),Math.max(0,24-Math.abs(dv)),Math.max(0,dv)],t=w[0]+w[1]+w[2]||1,p=w.map(x=>Math.round(x/t*100));p[1]=100-p[0]-p[2];return p}
+sezScale=function(){const {z}=curSez(),b=ntB(),w=b?brSez(b):null,P=sezPct(),O=["Kışlık","Dört mevsim","Yazlık"];
+ return `<div class="ntile nsez"><div class="ntb"><span class="ntl">Mevsim ${w&&z?ntOk(z===w):""}</span><div class="nsz3">${O.map((k,i)=>`<div class="nszb${z===k?" on":""}${w===k?" want":""}" style="opacity:${!P?.45:z===k?1:Math.max(w===k?.8:0,.3+P[i]/100*.6).toFixed(2)}">${w===k?`<span class="nszw">🎯 sipariş</span>`:""}${sezImg(k,"nszi")}<b>${k}</b><span class="nszp">${P?"%"+P[i]:"—"}</span></div>`).join("")}</div>${w&&z&&z!==w?`<span class="mu nszh">${w==="Yazlık"?"☀️ notaları artır, ❄️ olanları azalt":w==="Kışlık"?"❄️ notaları artır, ☀️ olanları azalt":"☀️ ve ❄️ notaları dengele"}</span>`:""}</div></div>`}
 orgScale=function(){const N=allNotes(),v=N.length?orgPct(N):0,b=ntB(),w=b&&b.org;
  return `<div class="ntile"><div class="ntic nsic"><img class="sezi" src="${IMG.arge.dogal}" alt=""></div><div class="ntb"><span class="ntl">Doğallık ${w?ntOk(v>=w):""}</span><b class="ntv">%${v}</b><div class="nbar"><i class="nbf" style="width:${v}%"></i></div><span class="mu">${v>=ORG_MIN?"Organik ✓":`organik için %${ORG_MIN}`}${w?` · sipariş %${w}`:""}</span></div></div>`}
 function famBars(fs,ft){if(!fs.length)return `<div class="mu">Nota seçince ailelerin payı burada görünür.</div>`;return `<div class="nfb">${fs.slice(0,4).map(([f,v])=>{const p=Math.round(v/ft*100);return `<div class="nfr"><span class="nfi">${FAM_IC[f]||""}</span><span class="nfn">${esc(f)}</span><span class="nfbar"><i style="width:${p}%;background:${GLASS[f]||"#ccc"}"></i></span><b>%${p}</b></div>`}).join("")}</div>`}
